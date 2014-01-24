@@ -1,0 +1,95 @@
+**Document Version:** 0.1 **Edited By:** Nicola **Date:** 24.01.2014
+
+    Copyright (C)  2014 Nicola Cimmino.
+    Permission is granted to copy, distribute and/or modify this document
+    under the terms of the GNU Free Documentation License, Version 1.3
+    or any later version published by the Free Software Foundation;
+    http://www.gnu.org/copyleft/fdl.html
+
+## Definitions
+
+In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a hierarchy that classifies the nodes based on their distance from that innermost node, the one with internet connectivity. This node is the focal point towards which all traffic converges and from which it originates. While this might sound in contradiction with a mesh network it has to be remembered that the purpose of LoP-RAN is not to enable communication between nodes but to give nodes access to the internet.
+
+**Inner Node** A node that, given another reference node, is more near to the point of access to the internet. A node that is 3 hops away from the internet for example has an inner node that is 2 hops away from the internet.
+
+**Outer Node** A node that, given another reference node, is more far from the point of access to the internet. A node that is 3 hops away from the internet for example could have an outer node that is 4 hops away from the internet.
+
+**DO** Distance from Origin is a number indicating the hops that separate a node from access to the internet. A node with internet access has a DO of 0, its outer node 1 and so on.
+
+**Message** A unit of data destined to the origin node or originating from there and destined to a node. 
+ 
+## Primitives
+
+Whenever two nodes communicate they exchange a single datagram with a variable length that can be larger than the radio link packet size. This message has a fixed header of 4 bytes followed by a one byte length, which is the all message length including the header. After the length are the message tokens. Each token is either a one byte token type followed by 0 or more bytes value, depending on the token type or followed by a length and a value for variable token types.
+
+Below is the general form of a message:
+
+![General Message Form](http://www.nicolacimmino.com/lopranpics/GenericMessageStructure.png)
+
+
+## Radio Link
+
+The radio link is provided by low power RF in the 2.4GHz ISM band using the digital communication MAC layer provided by NordicRF NRF24L01+ chips. These provide the basic modulation, demodulation and medium access control. The MAC layer provides for 5 addressable pipes as well as 127 radio channels. The chips are capable of speeds up to 2Mbps but LoP-RAN makes use of 250kbps since it requires a lower SNR and hence provides higher range while being adequate for the intended use.
+
+### Scheduling
+
+![Scheduling](http://www.nicolacimmino.com/lopranpics/Scheduling.png)
+
+Since the radio channel is a shared resource to optimize the resource usage and reduce collisions a scheduling mechanism is adopted. The scheduler, which is a core function of every node, takes care to allocate the resources needed to communicate with the outer while minimizing the chances of collisions.
+
+For this purpose a concept of **Radio Time** is introduced. Radio time is used to slice time into slots, each lasting 100mS. The slot is the smallest potion of radio time that can be allocated for a purpose. A sequence of 10 slots forms a frame and a sequence of ten frames forms a block. Every 6 blocks radio time resets back to 0:0:0.00.
+
+Radio time is expressed in the form: **block:frame:slot.off**' with  0 <= block <= 5, 0 <= frame <= 9, 0 <= slot <= 9 and 0 <= slot <= 99
+
+"Off" represents the offset, inside a slot expressed in mS.
+
+When an outer node register with the inner node the latter assigns a radio time mask for the outer node. A time mask specifies which slots are available for the node to talk or to listen. The mask is in the same form as the time with "\*" indicating "any". In the picture right, for instance, the red slot corresponds to a time mask 0:0:3. In the same example blue corresponds to \*:0:5, or in other words any block frame 0 slot 5. Finally green corresponds to \*:\*:9 or any block, any frame slot 9. A mask \*:\*:\* is always invalid as it covers all time slots. 
+
+![Resources Allocation](http://www.nicolacimmino.com/lopranpics/Scheduling_ResourceAllocation.png)
+
+The chosen time mask extension has an impact on power consumption as well as on message transport lag.
+
+
+## Logical Channels
+
+The radio technology employed makes use of a single radio channel for communication, logical channels are built reserving specific time slots from radio time for specific logical channels. Since the underlying RF communication layer requires addresses for the pipe on which to establish the communication such values need also to be known in order for the nodes to communicate, see "address hopping" section for more details on this.
+
+The following logical channels are defined:
+
+
+| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
+| --- | --- | --- | --- | --- |
+| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
+| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
+| CCH      | Communication Channel  | *:*:2-5    | 50.block.frame.slot.00  | 51.block.frame.slot.01  |
+
+
+
+### Address Hopping
+
+Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. It should be remembered on this topic that the underlying radio technology has a maximum MTU size of 32 bytes, so while the single packet is guaranteed not to be corrupted multiple transmitters could manage to get some of their packets interleaved with another node packets. While this is not a security issue, see specs on end to end security and message validation, such situation will cause messages to be rejected and hence delay in the delivery. To minimize these occurrences we take advantage of another feature of the underlying RF technology that are pipes. Pipes addresses provide a message filtering so that a radio configured on a certain pipe address only receives and acknowledges messages destined to that pipe. We leverage this to filter messages based on the current radio time by using different addresses for the inbound and outbound pipe depending on the current network time. In other words this is considered as an "address hopping" scheme to minimize interference from nodes out of sync operating on slots not assigned to them.
+
+BCH and ACH are out of this scheme though as they are used before radio resources are assigned to the node, these channels work on known fixed addresses, with CCH being the only logical channel using address hopping.
+
+The address hopping scheme for the CCH uses the following addresses:
+
+    Outbound:   50.block.frame.slot.00
+    Inbound: 51.block.frame.slot.01
+
+Where **block**, **frame** and **slot** are the current network time.
+
+## BCH Structure
+
+The BCH is the logical channel that provides the means for a node to:
+
+* Discover an inner node
+* Perform ranging 
+* Perform sync with the inner node network time
+
+The BCH is always broadcast by a node on every zero slot of its network time. The BCH timing is shown below.
+
+![BCH Timing](http://www.nicolacimmino.com/lopranpics/BCH_Timing.png)
+
+
+The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
+
