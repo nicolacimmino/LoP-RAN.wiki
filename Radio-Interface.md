@@ -90,5 +90,9 @@ The BCH is always broadcast by a node on every zero slot of its network time. Th
 
 ![BCH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/BCH_Timing.png)
 
-
 The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
+
+**BCH Message**
+
+The BCH message has the following structure:
+
