@@ -98,10 +98,10 @@ The BCH message has the following structure:
 
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHMessageStructure.png)
 
-*PRE*: Preamble
-*LEN*: Total message length including this byte and preamble
-*POW*: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
-*BLOCK*: Current inner node time Block
-*FRAME*: Current inner node time Frame
+**PRE**: Preamble
+**LEN**: Total message length including this byte and preamble
+**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+**BLOCK**: Current inner node time Block
+**FRAME**: Current inner node time Frame
 
  
