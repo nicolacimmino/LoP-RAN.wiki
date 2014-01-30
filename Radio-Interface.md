@@ -24,7 +24,7 @@ Whenever two nodes communicate they exchange a single datagram with a variable l
 
 Below is the general form of a message:
 
-![General Message Form](https://raw.github.com/nicolacimmino/LoP-RAN/master/Documentation/Diagrams/GenericMessageStructure.png)
+![General Message Form](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/GenericMessageStructure.png)
 
 
 ## Radio Link
