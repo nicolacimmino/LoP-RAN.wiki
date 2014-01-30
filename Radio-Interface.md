@@ -127,4 +127,5 @@ The BCHS message has the following structure:
 
 **FRAME**: Current inner node time Frame
 
+**OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
  
