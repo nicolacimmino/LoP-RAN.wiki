@@ -24,7 +24,7 @@ Whenever two nodes communicate they exchange a single datagram with a variable l
 
 Below is the general form of a message:
 
-![General Message Form](http://www.nicolacimmino.com/lopranpics/GenericMessageStructure.png)
+![General Message Form](https://raw.github.com/nicolacimmino/LoP-RAN/master/Documentation/Diagrams/GenericMessageStructure.png)
 
 
 ## Radio Link
@@ -33,7 +33,7 @@ The radio link is provided by low power RF in the 2.4GHz ISM band using the digi
 
 ### Scheduling
 
-![Scheduling](http://www.nicolacimmino.com/lopranpics/Scheduling.png)
+![Scheduling](https://github.com/nicolacimmino/LoP-RAN/raw/master/Documentation/Diagrams/Scheduling.png)
 
 Since the radio channel is a shared resource to optimize the resource usage and reduce collisions a scheduling mechanism is adopted. The scheduler, which is a core function of every node, takes care to allocate the resources needed to communicate with the outer while minimizing the chances of collisions.
 
@@ -45,7 +45,7 @@ Radio time is expressed in the form: **block:frame:slot.off**' with  0 <= block 
 
 When an outer node register with the inner node the latter assigns a radio time mask for the outer node. A time mask specifies which slots are available for the node to talk or to listen. The mask is in the same form as the time with "\*" indicating "any". In the picture right, for instance, the red slot corresponds to a time mask 0:0:3. In the same example blue corresponds to \*:0:5, or in other words any block frame 0 slot 5. Finally green corresponds to \*:\*:9 or any block, any frame slot 9. A mask \*:\*:\* is always invalid as it covers all time slots. 
 
-![Resources Allocation](http://www.nicolacimmino.com/lopranpics/Scheduling_ResourceAllocation.png)
+![Resources Allocation](https://github.com/nicolacimmino/LoP-RAN/raw/master/Documentation/Diagrams/Scheduling_ResourceAllocation.png)
 
 The chosen time mask extension has an impact on power consumption as well as on message transport lag.
 
@@ -88,7 +88,7 @@ The BCH is the logical channel that provides the means for a node to:
 
 The BCH is always broadcast by a node on every zero slot of its network time. The BCH timing is shown below.
 
-![BCH Timing](http://www.nicolacimmino.com/lopranpics/BCH_Timing.png)
+![BCH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/master/Documentation/Diagrams/BCH_Timing.png)
 
 
 The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
