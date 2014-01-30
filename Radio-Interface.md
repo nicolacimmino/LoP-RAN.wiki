@@ -39,7 +39,7 @@ Since the radio channel is a shared resource to optimize the resource usage and 
 
 For this purpose a concept of **Radio Time** is introduced. Radio time is used to slice time into slots, each lasting 100mS. The slot is the smallest potion of radio time that can be allocated for a purpose. A sequence of 10 slots forms a frame and a sequence of ten frames forms a block. Every 6 blocks radio time resets back to 0:0:0.00.
 
-Radio time is expressed in the form: **block:frame:slot.off**' with  0 <= block <= 5, 0 <= frame <= 9, 0 <= slot <= 9 and 0 <= slot <= 99
+Radio time is expressed in the form: **block:frame:slot.off**' with  0 <= block <= 5, 0 <= frame <= 9, 0 <= slot <= 9 and 0 <= frame <= 99
 
 "Off" represents the offset, inside a slot expressed in mS.
 
