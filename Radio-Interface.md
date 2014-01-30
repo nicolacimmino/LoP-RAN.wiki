@@ -108,4 +108,19 @@ The BCH message has the following structure:
 
 **FRAME**: Current inner node time Frame
 
+
+**BCHS Message**
+
+The BCHS message has the following structure:
+
+![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHSMessageStructure.png)
+
+**PRE**: Preamble
+
+**LEN**: Total message length including this byte and preamble
+
+**BLOCK**: Current inner node time Block
+
+**FRAME**: Current inner node time Frame
+
  
