@@ -96,3 +96,4 @@ The node first broadcasts the BCH message with decreasing power, in 4 steps repo
 
 The BCH message has the following structure:
 
+![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHMessageStructure.png)
