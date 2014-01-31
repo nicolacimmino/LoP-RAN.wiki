@@ -159,3 +159,22 @@ The purpose of the REG message is to allow a node to let his presence known to a
 
 Should a node receive a REG message from two nodes with the same TOKEN both messages should be ignored as it would be impossible to direct the allocated radio resources to one specific node. The nodes will eventually repeat registration with a new random token.
 
+**REGACK Message**
+
+The REGACK message has the following structure:
+
+![REGACK Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGACKMessageStructure.png)
+
+**PRE**: Preamble
+
+**LEN**: Total message length including this byte and preamble
+
+**TOKEN**: The random token send from the outer node with the REG
+
+**RMBLOCK**: Resource Mask Block. The Block assigned for communication with the outer node. A value of -1 (0xFE) indicates any block
+
+**RMFRAME**: Resource Mask Frame. The Frame assigned for communication with the outer node. A value of -1 (0xFE) indicates any block
+
+**RMSLOT**: Resource Mask Frame. The Slot assigned for communication with the outer node. A value of -1 (0xFE) is invalid here as it would cover multiple slots.
+
+The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
