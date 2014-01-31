@@ -135,7 +135,7 @@ The BCHS message has the following structure:
 The ACH is the logical channel that provides the means for a node to:
 
 * Inform an inner node about its presence
-* Receive resource allocation maps to access the CCH
+* Receive resource allocation masks to access the CCH
 
 The ACH is located on every slot "1" of its inner node network time. The ACH timing is shown below:
 
