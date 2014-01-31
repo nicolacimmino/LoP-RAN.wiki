@@ -78,7 +78,7 @@ The address hopping scheme for the CCH uses the following addresses:
 
 Where **block**, **frame** and **slot** are the current network time.
 
-## BCH Structure
+## BCH
 
 The BCH is the logical channel that provides the means for a node to:
 
@@ -130,14 +130,18 @@ The BCHS message has the following structure:
 **OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
 
 
-## ACH Structure
+## ACH 
 
 The ACH is the logical channel that provides the means for a node to:
 
 * Inform an inner node about its presence
 * Receive resource allocation maps to access the CCH
 
-The ACH is located on every slot "1" of its inner node network time. 
+The ACH is located on every slot "1" of its inner node network time. The ACH timing is shown below:
+
+![ACH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/ACH_Timing.png)
+
+The RTX Guard period allows for a small safety margin in the alignment of the two nodes and prevents the outer node starting to transmit before the inner node has started listening. The sae guard perdiod is kept before the outbound traffic starts to allow enough time for the outer node to switch to receive mode.
 
 The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
 
