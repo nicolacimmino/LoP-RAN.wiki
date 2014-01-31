@@ -153,10 +153,9 @@ The REG message has the following structure:
 
 **POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
 
-**BLOCK**: Current inner node time Block
+**TOKEN**: A random token to identify the REGACK as ours in case of multiple nodes registering.
 
-**FRAME**: Current inner node time Frame
+The purpose of the REG message is to allow a node to let his presence known to an inner node and to have radio resources allocated to it in order to access the CCH. Power is included in this message so that also the inner node is made aware of the result of the ranging operation.
 
-The purpose of the BCH message is to allow a node to discover an inner node and expecially to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
+Should a node receive a REG message from two nodes with the same TOKEN both messages should be ignored as it would be impossible to direct the allocated radio resources to one specific node. The nodes will eventually repeat registration with a new random token.
 
-Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
