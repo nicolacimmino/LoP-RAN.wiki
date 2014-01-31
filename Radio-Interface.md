@@ -128,4 +128,35 @@ The BCHS message has the following structure:
 **FRAME**: Current inner node time Frame
 
 **OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
- 
+
+
+## ACH Structure
+
+The ACH is the logical channel that provides the means for a node to:
+
+* Inform an inner node about its presence
+* Receive resource allocation maps to access the CCH
+
+The ACH is located on every slot "1" of its inner node network time. 
+
+The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
+
+**REG Message**
+
+The REG message has the following structure:
+
+![REG Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGMessageStructure.png)
+
+**PRE**: Preamble
+
+**LEN**: Total message length including this byte and preamble
+
+**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+
+**BLOCK**: Current inner node time Block
+
+**FRAME**: Current inner node time Frame
+
+The purpose of the BCH message is to allow a node to discover an inner node and expecially to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
+
+Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
