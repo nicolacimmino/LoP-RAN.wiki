@@ -181,4 +181,8 @@ The REGACK message has the following structure:
 
 **RMSLOT**: Resource Mask Frame. The Slot assigned for communication with the outer node. A value of -1 (0xFE) is invalid here as it would cover multiple slots.
 
+**ALEN**: The length, in bytes of the address.
+
+**ADDn**: The bytes of the address. This is a variable length address (VLA), see section on VLA for more information about addresses.
+
 The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
