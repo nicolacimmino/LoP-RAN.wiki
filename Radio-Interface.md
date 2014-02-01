@@ -14,7 +14,7 @@ In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a
 
 **Outer Node** A node that, given another reference node, is more far from the point of access to the internet. A node that is 3 hops away from the internet for example could have an outer node that is 4 hops away from the internet.
 
-**DO** Distance from Origin is a number indicating the hops that separate a node from access to the internet. A node with internet access has a DO of 0, its outer node 1 and so on.
+**DAP** Distance from Access Point is a number indicating the hops that separate a node from the access point. An Access Point has a DAP of 0, its outer node 1 and so on.
 
 **Message** A unit of data destined to the origin node or originating from there and destined to a node. 
  
