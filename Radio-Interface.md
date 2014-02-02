@@ -188,3 +188,35 @@ The REGACK message has the following structure:
 **ADDn**: The bytes of the address. This is a variable length address (VLA), see section on VLA for more information about addresses.
 
 The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
+
+
+## CCH 
+
+The CCH is the logical channel that provides the means for a node to:
+
+* Deliver a message to an inner node
+* Receive a message from an inner node
+
+The CCH is located on every slot other than "0" and "1" of its inner node network time. The CCH timing is shown below:
+
+![CCH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/CCH_Timing.png)
+
+The RTX Guard period allows for a small safety margin in the alignment of the two nodes and prevents the outer node starting to transmit before the inner node has started listening. The sae guard perdiod is kept before the outbound traffic starts to allow enough time for the outer node to switch to receive mode.
+
+The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
+
+**REG Message**
+
+The REG message has the following structure:
+
+![REG Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGMessageStructure.png)
+
+**PRE**: Preamble
+
+**LEN**: Total message length including this byte and preamble
+
+**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+
+**TOKEN**: A random token to identify the REGACK as ours in case of multiple nodes registering.
+
+The purpose of the REG message is to allow a node to let his presence known to an inner node and to have radio resources allocated to it in order to access the CCH. Power is included in this message so that also the inner node is made aware of the result of the ranging operation.
