@@ -6,7 +6,7 @@
     or any later version published by the Free Software Foundation;
     http://www.gnu.org/copyleft/fdl.html
 
-## Definitions
+## §1 Definitions
 
 In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a hierarchy that classifies the nodes based on their distance from that innermost node, the one with internet connectivity. This node is the focal point towards which all traffic converges and from which it originates. While this might sound in contradiction with a mesh network it has to be remembered that the purpose of LoP-RAN is not to enable communication between nodes but to give nodes access to the internet.
 
