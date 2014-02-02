@@ -92,7 +92,7 @@ The BCH is always broadcast by a node on every zero slot of its network time. Th
 
 The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
 
-** §5.1 BCH SDU**
+**§5.1 BCH SDU**
 
 The BCH message has the following structure:
 
@@ -115,7 +115,7 @@ The purpose of the BCH message is to allow a node to discover an inner node and 
 Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
 
 
-** §5.2 BCHS SDU**
+**§5.2 BCHS SDU**
 
 The BCHS message has the following structure:
 
