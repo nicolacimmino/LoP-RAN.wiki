@@ -203,20 +203,39 @@ The CCH is located on every slot other than "0" and "1" of its inner node networ
 
 The RTX Guard period allows for a small safety margin in the alignment of the two nodes and prevents the outer node starting to transmit before the inner node has started listening. The sae guard perdiod is kept before the outbound traffic starts to allow enough time for the outer node to switch to receive mode.
 
-The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
+The outer node first sends a MSGI message containing the eventual inbound message, if no message is available a zero length message will be transferred. The inner node will reply with a MSGO with an eventual outbound message. MSGO contains also the OFF portion of the current network time to allow continuous correction of clock drift on the outer node.
+ 
 
-**REG Message**
+**MSGI Message**
 
-The REG message has the following structure:
+The MSGI message has the following structure:
 
-![REG Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGMessageStructure.png)
+![MSGI Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGIMessageStructure.png)
 
 **PRE**: Preamble
 
 **LEN**: Total message length including this byte and preamble
 
-**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+**MSGILEN**: Total length of the inbound message.
 
-**TOKEN**: A random token to identify the REGACK as ours in case of multiple nodes registering.
+**MSGDATA**: A string of MSGILEN bytes containing the actual inbound message.
 
-The purpose of the REG message is to allow a node to let his presence known to an inner node and to have radio resources allocated to it in order to access the CCH. Power is included in this message so that also the inner node is made aware of the result of the ranging operation.
+The purpose of the MSGI message is to allow a node to deliver a message to an inner node. Even when no message needs to be delivered inbound a node should send a MSGI with a MSGILEN zero, this will allow the inner node to know when to send an eventual MSGO. It also works as a keep alive to let the inner node know that the outer node is still there.
+
+**MSGO Message**
+
+The MSGO message has the following structure:
+
+![MSGO Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGOMessageStructure.png)
+
+**PRE**: Preamble
+
+**LEN**: Total message length including this byte and preamble
+
+**OFF**: Current inner node network time OFF.
+
+**MSGOLEN**: Total length of the outbound message.
+
+**MSGDATA**: A string of MSGOLEN bytes containing the actual inbound message.
+
+The purpose of the MSGO message is to allow a node to deliver a message to an outer node. Even when no message needs to be delivered outbound a node should send a MSGO with a MSGOLEN zero, this will work as a keep alive to let the outer node know that the inner node is still there. Addionally the presence of the current network time OFF allows the outer node to compensate at every frame for clock drift.
