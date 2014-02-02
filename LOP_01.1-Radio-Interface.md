@@ -18,7 +18,7 @@ In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a
 
 **Message** A unit of data destined to the origin node or originating from there and destined to a node. 
  
-## Primitives
+## §2 Primitives
 
 Whenever two nodes communicate they exchange a single datagram with a variable length that can be larger than the radio link packet size. This message has a fixed header of 4 bytes followed by a one byte length, which is the all message length including the header. After the length are the message tokens. Each token is either a one byte token type followed by 0 or more bytes value, depending on the token type or followed by a length and a value for variable token types.
 
@@ -27,7 +27,7 @@ Below is the general form of a message:
 ![General Message Form](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/GenericMessageStructure.png)
 
 
-## Radio Link
+## §3 Radio Link
 
 The radio link is provided by low power RF in the 2.4GHz ISM band using the digital communication MAC layer provided by NordicRF NRF24L01+ chips. These provide the basic modulation, demodulation and medium access control. The MAC layer provides for 5 addressable pipes as well as 127 radio channels. The chips are capable of speeds up to 2Mbps but LoP-RAN makes use of 250kbps since it requires a lower SNR and hence provides higher range while being adequate for the intended use.
 
@@ -50,7 +50,7 @@ When an outer node register with the inner node the latter assigns a radio time 
 The chosen time mask extension has an impact on power consumption as well as on message transport lag.
 
 
-## Logical Channels
+## §4 Logical Channels
 
 The radio technology employed makes use of a single radio channel for communication, logical channels are built reserving specific time slots from radio time for specific logical channels. Since the underlying RF communication layer requires addresses for the pipe on which to establish the communication such values need also to be known in order for the nodes to communicate, see "address hopping" section for more details on this.
 
@@ -78,7 +78,7 @@ The address hopping scheme for the CCH uses the following addresses:
 
 Where **block**, **frame** and **slot** are the current network time.
 
-## BCH
+## §5 BCH
 
 The BCH is the logical channel that provides the means for a node to:
 
@@ -92,7 +92,7 @@ The BCH is always broadcast by a node on every zero slot of its network time. Th
 
 The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
 
-**BCH Message**
+** §5.1 BCH SDU**
 
 The BCH message has the following structure:
 
@@ -115,7 +115,7 @@ The purpose of the BCH message is to allow a node to discover an inner node and 
 Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
 
 
-**BCHS Message**
+** §5.2 BCHS SDU**
 
 The BCHS message has the following structure:
 
