@@ -1,4 +1,4 @@
-This is the wiki for LoP-RAN documentation. Documentation is divided into themes, each starting with a different code. Below quick access links to documents. Where relevant source code always refers back to these documents by their number ad chapter and sub chapter numbers.
+This is the wiki for LoP-RAN documentation. Documentation is divided into themes, each starting with a different code. Below quick access links to documents. Where relevant source code always refers back to these documents by their number, chapter and sub chapter numbers.
 
 ## 01 Interfaces
 
