@@ -9,8 +9,11 @@
 
 ##SCAN
 
+A SCAN event is issued every time a node performs a scan on a new radio channel. The SCAN event reports the radio channel the scan is being performed on.
 
     SCAN,channel
+
+**channel**: an integer between 0 and 127.
 
 
 ##BCHS
