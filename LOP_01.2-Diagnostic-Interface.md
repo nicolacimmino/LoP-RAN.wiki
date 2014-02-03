@@ -7,5 +7,8 @@
     http://www.gnu.org/copyleft/fdl.html
 
 
-SCAN,channel
-BCHS,block,frame,channel,power
+    SCAN,channel
+
+
+
+    BCHS,block,frame,channel,power
