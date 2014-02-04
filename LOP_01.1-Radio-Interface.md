@@ -132,7 +132,7 @@ The BCHS message has the following structure:
 **OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
 
 
-## ACH 
+## §6 ACH 
 
 The ACH is the logical channel that provides the means for a node to:
 
@@ -147,7 +147,7 @@ The RTX Guard period allows for a small safety margin in the alignment of the tw
 
 The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
 
-**REG Message**
+** §6.1 REG Message**
 
 The REG message has the following structure:
 
@@ -165,7 +165,7 @@ The purpose of the REG message is to allow a node to let his presence known to a
 
 Should a node receive a REG message from two nodes with the same TOKEN both messages should be ignored as it would be impossible to direct the allocated radio resources to one specific node. The nodes will eventually repeat registration with a new random token.
 
-**REGACK Message**
+** §6.2 REGACK Message**
 
 The REGACK message has the following structure:
 
