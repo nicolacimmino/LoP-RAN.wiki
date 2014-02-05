@@ -32,14 +32,11 @@ The Data Link Layer is concerned with providing communication on a direct link b
 
 **CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself.
 
-Below is the general form of a message:
 
-![General Message Form](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/GenericMessageStructure.png)
+## §3 L3 Network
 
+The network layer is concerned with providing addressing and routing of messages between nodes in the netwok.
 
-## §3 Radio Link
-
-The radio link is provided by low power RF in the 2.4GHz ISM band using the digital communication MAC layer provided by NordicRF NRF24L01+ chips. These provide the basic modulation, demodulation and medium access control. The MAC layer provides for 5 addressable pipes as well as 127 radio channels. The chips are capable of speeds up to 2Mbps but LoP-RAN makes use of 250kbps since it requires a lower SNR and hence provides higher range while being adequate for the intended use.
 
 ### Scheduling
 
