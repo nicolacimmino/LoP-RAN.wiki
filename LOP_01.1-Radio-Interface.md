@@ -22,6 +22,7 @@ At most MAX_NODE_SPLIT **Outer Nodes** A node that is connected to an inner node
 
 A **DAP** that is the Distance from Access Point. DAP increases moving towards outer nodes and indicates the number of hops that separate a node from the AP. This has nothing to do with physical distance, just with hops count. The is a maximum extension of the network that limits DAP to MAX_DAP. MAX_DAP and MAX_NODE_SPLIT limit the maximum theoretical amount of nodes in the network.
 
+An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is they contain all the information needed to to route a message to and from such an address, in this way nodes don't need to store and maintain routing tables. The actual length of the address depends on MAX_NODE_SPLIT and MAX_DAP and is documented in the addressing section.
  
 ## §2 L2 Data Link
 
