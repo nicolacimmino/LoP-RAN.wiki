@@ -4,4 +4,7 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 01.1 [Radio Interface](wiki/LOP_01.1-Radio-Interface)
 
-01.2 [Diagnostic Interface](wiki/LOP_01.2-Diagnostic-Interface)
+01.2 [Radio Operations](wiki/LOP_01.2-Radio-Operations)
+
+01.3 [Diagnostic Interface](wiki/LOP_01.2-Diagnostic-Interface)
+
