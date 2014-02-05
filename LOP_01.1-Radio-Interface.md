@@ -10,16 +10,18 @@
 
 LoP-RAN is a Radio Access Netwrok and, as such, is not designed to provide connectivity among all nodes of the network but rather to allow all nodes to access a common resource to which and from which to receive and deliver data.
 
-LoP-RAN is an highly self organizing network in which nodes place themselves in a tree with an origin in the node holding the shared resource, known as the Access Point.
+LoP-RAN is an highly self organizing network in which nodes place themselves in a tree with an origin in the node holding the shared resource, known as the Access Point. The nodes organize themselves the sharing of radio resources with no need of previous knowledge of other nodes in the network. The picture below depicts a generic portion of the network and is used to define some terminology relative to a given node in the network (depicted in black):
 
+![Network Topology](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/NetworkTopology.png)
 
-**Inner Node** A node that, given another reference node, is more near to the point of access to the internet. A node that is 3 hops away from the internet for example has an inner node that is 2 hops away from the internet.
+Any arbitrary node in the network will have:
 
-**Outer Node** A node that, given another reference node, is more far from the point of access to the internet. A node that is 3 hops away from the internet for example could have an outer node that is 4 hops away from the internet.
+At most one **Inner Node** A node that is more near to the shared resource (AP). All messages towards the AP will be routed towards the inner node and all messages destined either to this node or other outer nodes will come from the inner node. A node with no inner node is disconnected from the network, will not accept connections from outer nodes, and will constantly look for a node to connect to. The bidirectional link connecting a node to its inner node is referred to as the **Inner Link**.
 
-**DAP** Distance from Access Point is a number indicating the hops that separate a node from the access point. An Access Point has a DAP of 0, its outer node 1 and so on.
+At most MAX_NODE_SPLIT **Outer Nodes** A node that is connected to an inner node will start to accept outer nodes to provide them access to the shared resource. The amount of outer nodes of each given node is limited to MAX_NODE_SPLIT in order to preserve node resources, The bidirectional link connecting a node to its outer node is referred to as the **Outer Link**. Clearly this same link represents the Inner Link for the outer node.
 
-**Message** A unit of data destined to the origin node or originating from there and destined to a node. 
+A **DAP** that is the Distance from Access Point. DAP increases moving towards outer nodes and indicates the number of hops that separate a node from the AP. This has nothing to do with physical distance, just with hops count. The is a maximum extension of the network that limits DAP to MAX_DAP. MAX_DAP and MAX_NODE_SPLIT limit the maximum theoretical amount of nodes in the network.
+
  
 ## §2 L2 Data Link
 
