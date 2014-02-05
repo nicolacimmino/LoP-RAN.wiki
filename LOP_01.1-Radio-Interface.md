@@ -8,7 +8,10 @@
 
 ## §1 Definitions
 
-In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a hierarchy that classifies the nodes based on their distance from that innermost node, the one with internet connectivity. This node is the focal point towards which all traffic converges and from which it originates. While this might sound in contradiction with a mesh network it has to be remembered that the purpose of LoP-RAN is not to enable communication between nodes but to give nodes access to the internet.
+LoP-RAN is a Radio Access Netwrok and, as such, is not designed to provide connectivity among all nodes of the network but rather to allow all nodes to access a common resource to which and from which to receive and deliver data.
+
+LoP-RAN is an highly self organizing network in which nodes place themselves in a tree with an origin in the node holding the shared resource, known as the Access Point.
+
 
 **Inner Node** A node that, given another reference node, is more near to the point of access to the internet. A node that is 3 hops away from the internet for example has an inner node that is 2 hops away from the internet.
 
