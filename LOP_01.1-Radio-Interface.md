@@ -20,12 +20,17 @@ In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a
  
 ## §2 L2 Data Link
 
-The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. The PDU structure is shown in the picture below.
+The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. The PDU structure is shown in the picture below.
 
 ![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
 
+**Preamble** Is a fixed squence of four bytes repesenting that value 0x55AA55AA. The preamble allows L2 to frame correctly messages coming from the undelying pysical layer.
 
-Whenever two nodes communicate they exchange a single datagram with a variable length that can be larger than the radio link packet size. This message has a fixed header of 4 bytes followed by a one byte length, which is the all message length including the header. After the length are the message tokens. Each token is either a one byte token type followed by 0 or more bytes value, depending on the token type or followed by a length and a value for variable token types.
+**Lengrh** This is one byte representing the length of L2-PDU, expressed in bytes, including the preamble, this byte and all following. The maximum length is limited to L2_MAX_PDU_SIZE bytes.
+
+**L2-SDU** This is the SDU, the actual payload, carried on behalf of the higher layer. Length is variable. 
+
+**CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself.
 
 Below is the general form of a message:
 
