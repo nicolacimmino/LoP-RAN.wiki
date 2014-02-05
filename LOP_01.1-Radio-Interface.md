@@ -20,6 +20,11 @@ In LoP-RAN nodes form a mesh network. The nodes though are not peers, there is a
  
 ## §2 L2 Data Link
 
+The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. The PDU structure is shown in the picture below.
+
+![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
+
+
 Whenever two nodes communicate they exchange a single datagram with a variable length that can be larger than the radio link packet size. This message has a fixed header of 4 bytes followed by a one byte length, which is the all message length including the header. After the length are the message tokens. Each token is either a one byte token type followed by 0 or more bytes value, depending on the token type or followed by a length and a value for variable token types.
 
 Below is the general form of a message:
