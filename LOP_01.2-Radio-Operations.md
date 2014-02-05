@@ -1,3 +1,4 @@
+This document is complementary to LOP_01.1 Radio Interface and completes it by detailing how, each node, should use to interfaces described in LOP_01.1 to perform needed network operations.
 
 - Node statuses
 
