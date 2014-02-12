@@ -28,6 +28,8 @@ An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is th
 
 LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
 
+![Scheduling](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Scheduling.png)
+
 It should be noted the TDMA timing for the inner link and the outer link are different, so each node keeps to different TDMA current slot counters that are at a fixed offset. This is necessary as 
 limitations in the PHY layer allow a node to only work on one frequency and communicate with one node at any given time, for this reason the offset between the inner link timing and outer link timing 
 is introduced so that a node can access fixed slot logical channels such as the BCH and ACH while still serving its outer nodes on the same slots. The diagram below clarifies the relations between inner
