@@ -1,4 +1,4 @@
-**Document Version:** 0.1 **Edited By:** Nicola **Date:** 24.01.2014
+**Document Version:** 0.2 **Edited By:** Nicola **Date:** 12.02.2014
 
     Copyright (C)  2014 Nicola Cimmino.
     Permission is granted to copy, distribute and/or modify this document
