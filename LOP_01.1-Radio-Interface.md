@@ -35,9 +35,11 @@ limitations in the PHY layer allow a node to only work on one frequency and comm
 is introduced so that a node can access fixed slot logical channels such as the BCH and ACH while still serving its outer nodes on the same slots. The diagram below clarifies the relations between inner
 link and outer link timings:
 
+![Link Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/InnerOuterLinkTimings.png)
+
 The slots are not in scale to allow better visibility, in truth the node is idle most of the time between active slots.
 
-Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to a Fi, and one to communicate with the outer nodes. This avoids collisions in traffic since
+Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
 while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
 to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
 prior knowledge of the network structure and current status.
