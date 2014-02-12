@@ -26,6 +26,10 @@ An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is th
  
 ## §2 L2 Data Link
 
+The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. 
+
+### Channel sharing 
+
 LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
 
 ![Scheduling](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Scheduling.png)
@@ -54,10 +58,9 @@ The following logical channels are defined:
 | CCH      | Communication Channel  | *:*:2-5    | 50.block.frame.slot.00  | 51.block.frame.slot.01  |
 
 
+### PHY Pipes Hopping
 
-### Address Hopping
-
-Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. It should be remembered on this topic that the underlying radio technology has an MTU size of 32 bytes, so while the single packet is guaranteed not to be corrupted multiple transmitters could manage to get some of their packets interleaved with another node packets. This would cause the message to be discarded as their CRCs wouldn't match. To minimize these occurrences we take advantage of another feature of the underlying RF technology that are pipes. Pipes addresses provide a message filtering so that a radio configured on a certain pipe address only receives and acknowledges messages destined to that pipe. We leverage this to filter messages based on the current radio time by using different addresses for the inbound and outbound pipe depending on the current network time. In other words this is considered as an "address hopping" scheme to minimize interference from nodes out of sync operating on slots not assigned to them.
+Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. 
 
 BCH and ACH are out of this scheme though as they are used before radio resources are assigned to the node, these channels work on known fixed addresses, with CCH being the only logical channel using address hopping.
 
@@ -68,7 +71,9 @@ The address hopping scheme for the CCH uses the following addresses:
 
 Where **block**, **frame** and **slot** are the current network time.
 
-The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. The PDU structure is shown in the picture below.
+### PDU
+
+The PDU structure is shown in the picture below.
 
 ![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
 
