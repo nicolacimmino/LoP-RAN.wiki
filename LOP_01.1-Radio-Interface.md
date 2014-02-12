@@ -26,6 +26,44 @@ An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is th
  
 ## §2 L2 Data Link
 
+LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
+
+It should be noted the TDMA timing for the inner link and the outer link are different, so each node keeps to different TDMA current slot counters that are at a fixed offset. This is necessary as 
+limitations in the PHY layer allow a node to only work on one frequency and communicate with one node at any given time, for this reason the offset between the inner link timing and outer link timing 
+is introduced so that a node can access fixed slot logical channels such as the BCH and ACH while still serving its outer nodes on the same slots. The diagram below clarifies the relations between inner
+link and outer link timings:
+
+The slots are not in scale to allow better visibility, in truth the node is idle most of the time between active slots.
+
+Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to a Fi, and one to communicate with the outer nodes. This avoids collisions in traffic since
+while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
+to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
+prior knowledge of the network structure and current status.
+
+The following logical channels are defined:
+
+
+| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
+| --- | --- | --- | --- | --- |
+| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
+| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
+| CCH      | Communication Channel  | *:*:2-5    | 50.block.frame.slot.00  | 51.block.frame.slot.01  |
+
+
+
+### Address Hopping
+
+Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. It should be remembered on this topic that the underlying radio technology has an MTU size of 32 bytes, so while the single packet is guaranteed not to be corrupted multiple transmitters could manage to get some of their packets interleaved with another node packets. This would cause the message to be discarded as their CRCs wouldn't match. To minimize these occurrences we take advantage of another feature of the underlying RF technology that are pipes. Pipes addresses provide a message filtering so that a radio configured on a certain pipe address only receives and acknowledges messages destined to that pipe. We leverage this to filter messages based on the current radio time by using different addresses for the inbound and outbound pipe depending on the current network time. In other words this is considered as an "address hopping" scheme to minimize interference from nodes out of sync operating on slots not assigned to them.
+
+BCH and ACH are out of this scheme though as they are used before radio resources are assigned to the node, these channels work on known fixed addresses, with CCH being the only logical channel using address hopping.
+
+The address hopping scheme for the CCH uses the following addresses:
+
+    Outbound:   50.block.frame.slot.00
+    Inbound: 51.block.frame.slot.01
+
+Where **block**, **frame** and **slot** are the current network time.
+
 The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. The PDU structure is shown in the picture below.
 
 ![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
@@ -63,33 +101,6 @@ When an outer node register with the inner node the latter assigns a radio time 
 The chosen time mask extension has an impact on power consumption as well as on message transport lag.
 
 
-## §4 Logical Channels
-
-The radio technology employed makes use of a single radio channel for communication, logical channels are built reserving specific time slots from radio time for specific logical channels. Since the underlying RF communication layer requires addresses for the pipe on which to establish the communication such values need also to be known in order for the nodes to communicate, see "address hopping" section for more details on this.
-
-The following logical channels are defined:
-
-
-| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
-| --- | --- | --- | --- | --- |
-| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
-| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
-| CCH      | Communication Channel  | *:*:2-5    | 50.block.frame.slot.00  | 51.block.frame.slot.01  |
-
-
-
-### Address Hopping
-
-Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. It should be remembered on this topic that the underlying radio technology has an MTU size of 32 bytes, so while the single packet is guaranteed not to be corrupted multiple transmitters could manage to get some of their packets interleaved with another node packets. This would cause the message to be discarded as their CRCs wouldn't match. To minimize these occurrences we take advantage of another feature of the underlying RF technology that are pipes. Pipes addresses provide a message filtering so that a radio configured on a certain pipe address only receives and acknowledges messages destined to that pipe. We leverage this to filter messages based on the current radio time by using different addresses for the inbound and outbound pipe depending on the current network time. In other words this is considered as an "address hopping" scheme to minimize interference from nodes out of sync operating on slots not assigned to them.
-
-BCH and ACH are out of this scheme though as they are used before radio resources are assigned to the node, these channels work on known fixed addresses, with CCH being the only logical channel using address hopping.
-
-The address hopping scheme for the CCH uses the following addresses:
-
-    Outbound:   50.block.frame.slot.00
-    Inbound: 51.block.frame.slot.01
-
-Where **block**, **frame** and **slot** are the current network time.
 
 ## §5 BCH
 
