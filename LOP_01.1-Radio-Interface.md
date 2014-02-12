@@ -62,9 +62,7 @@ The following logical channels are defined:
 
 Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. 
 
-BCH and ACH are out of this scheme though as they are used before radio resources are assigned to the node, these channels work on known fixed addresses, with CCH being the only logical channel using address hopping.
-
-The address hopping scheme for the CCH uses the following addresses:
+The pipes hopping scheme uses the following pipes addresses:
 
     Outbound:   50.block.frame.slot.00
     Inbound: 51.block.frame.slot.01
