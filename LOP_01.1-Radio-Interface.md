@@ -88,7 +88,7 @@ The PDU structure is shown in the picture below.
 
 The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
 
-## §5 BCH
+### §3.1 BCH
 
 The BCH is the logical channel that provides the means for a node to:
 
@@ -102,7 +102,7 @@ The BCH is always broadcast by a node on every zero slot of its network time. Th
 
 The node first broadcasts the BCHA with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then sends at full power, the BCHS.
 
-**§5.1 BCHA PDU**
+**BCHA Datagram**
 
 The BCHA has the following structure:
 
@@ -125,7 +125,7 @@ The purpose of the BCH message is to allow a node to discover an inner node and 
 Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
 
 
-**§5.2 BCHS PDU**
+**BCHS Datagram**
 
 The BCHS has the following structure:
 
@@ -142,7 +142,7 @@ The BCHS has the following structure:
 **OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
 
 
-## §6 ACH 
+### §3.2 ACH 
 
 The ACH is the logical channel that provides the means for a node to:
 
@@ -157,7 +157,7 @@ The RTX Guard period allows for a small safety margin in the alignment of the tw
 
 The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
 
-** §6.1 REG PDU**
+**REG Datagram**
 
 The REG has the following structure:
 
@@ -175,7 +175,7 @@ The purpose of the REG message is to allow a node to let his presence known to a
 
 Should a node receive a REG message from two nodes with the same TOKEN both messages should be ignored as it would be impossible to direct the allocated radio resources to one specific node. The nodes will eventually repeat registration with a new random token.
 
-** §6.2 REGACK PDU**
+**REGACK Datagram**
 
 The REGACK has the following structure:
 
@@ -200,8 +200,8 @@ The REGACK has the following structure:
 The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
 
 
-## CCH 
-
+### §3.3 CCH 
+ 
 The CCH is the logical channel that provides the means for a node to:
 
 * Deliver a message to an inner node
@@ -216,7 +216,7 @@ The RTX Guard period allows for a small safety margin in the alignment of the tw
 The outer node first sends a MSGI message containing the eventual inbound message, if no message is available a zero length message will be transferred. The inner node will reply with a MSGO with an eventual outbound message. MSGO contains also the OFF portion of the current network time to allow continuous correction of clock drift on the outer node.
  
 
-**MSGI PDU**
+**MSGI Datagram**
 
 The MSGI has the following structure:
 
@@ -232,7 +232,7 @@ The MSGI has the following structure:
 
 The purpose of the MSGI message is to allow a node to deliver a message to an inner node. Even when no message needs to be delivered inbound a node should send a MSGI with a MSGILEN zero, this will allow the inner node to know when to send an eventual MSGO. It also works as a keep alive to let the inner node know that the outer node is still there.
 
-**MSGO PDU**
+**MSGO Datagram**
 
 The MSGO has the following structure:
 
