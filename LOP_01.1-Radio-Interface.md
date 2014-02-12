@@ -86,28 +86,7 @@ The PDU structure is shown in the picture below.
 
 ## §3 L3 Network
 
-The network layer is concerned with providing addressing and routing of messages between nodes in the netwok.
-
-
-### Scheduling
-
-![Scheduling](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Scheduling.png)
-
-Since the radio channel is a shared resource to optimize the resource usage and reduce collisions a scheduling mechanism is adopted. The scheduler, which is a core function of every node, takes care to allocate the resources needed to communicate with the outer while minimizing the chances of collisions.
-
-For this purpose a concept of **Radio Time** is introduced. Radio time is used to slice time into slots, each lasting 100mS. The slot is the smallest potion of radio time that can be allocated for a purpose. A sequence of 10 slots forms a frame and a sequence of ten frames forms a block. Every 6 blocks radio time resets back to 0:0:0.00.
-
-Radio time is expressed in the form: **block:frame:slot.off**' with  0 <= block <= 5, 0 <= frame <= 9, 0 <= slot <= 9 and 0 <= frame <= 99
-
-"Off" represents the offset, inside a slot expressed in mS.
-
-When an outer node register with the inner node the latter assigns a radio time mask for the outer node. A time mask specifies which slots are available for the node to talk or to listen. The mask is in the same form as the time with "\*" indicating "any". In the picture right, for instance, the red slot corresponds to a time mask 0:0:3. In the same example blue corresponds to \*:0:5, or in other words any block frame 0 slot 5. Finally green corresponds to \*:\*:9 or any block, any frame slot 9. A mask \*:\*:\* is always invalid as it covers all time slots. 
-
-![Resources Allocation](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Scheduling_ResourceAllocation.png)
-
-The chosen time mask extension has an impact on power consumption as well as on message transport lag.
-
-
+The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
 
 ## §5 BCH
 
@@ -121,11 +100,11 @@ The BCH is always broadcast by a node on every zero slot of its network time. Th
 
 ![BCH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/BCH_Timing.png)
 
-The node first broadcasts the BCH message with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then waits around OFF=80 and sends, at full power, the BCHS (sync) message.
+The node first broadcasts the BCHA with decreasing power, in 4 steps reporting the power level as an integer between 3 and 0. It then sends at full power, the BCHS.
 
-**§5.1 BCH SDU**
+**§5.1 BCHA PDU**
 
-The BCH message has the following structure:
+The BCHA has the following structure:
 
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHMessageStructure.png)
 
@@ -146,9 +125,9 @@ The purpose of the BCH message is to allow a node to discover an inner node and 
 Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
 
 
-**§5.2 BCHS SDU**
+**§5.2 BCHS PDU**
 
-The BCHS message has the following structure:
+The BCHS has the following structure:
 
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHSMessageStructure.png)
 
@@ -170,7 +149,7 @@ The ACH is the logical channel that provides the means for a node to:
 * Inform an inner node about its presence
 * Receive resource allocation masks to access the CCH
 
-The ACH is located on every slot "1" of its inner node network time. The ACH timing is shown below:
+The ACH is located on every slot "1". The ACH timing is shown below:
 
 ![ACH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/ACH_Timing.png)
 
@@ -178,9 +157,9 @@ The RTX Guard period allows for a small safety margin in the alignment of the tw
 
 The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
 
-** §6.1 REG Message**
+** §6.1 REG PDU**
 
-The REG message has the following structure:
+The REG has the following structure:
 
 ![REG Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGMessageStructure.png)
 
@@ -196,9 +175,9 @@ The purpose of the REG message is to allow a node to let his presence known to a
 
 Should a node receive a REG message from two nodes with the same TOKEN both messages should be ignored as it would be impossible to direct the allocated radio resources to one specific node. The nodes will eventually repeat registration with a new random token.
 
-** §6.2 REGACK Message**
+** §6.2 REGACK PDU**
 
-The REGACK message has the following structure:
+The REGACK has the following structure:
 
 ![REGACK Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGACKMessageStructure.png)
 
@@ -237,9 +216,9 @@ The RTX Guard period allows for a small safety margin in the alignment of the tw
 The outer node first sends a MSGI message containing the eventual inbound message, if no message is available a zero length message will be transferred. The inner node will reply with a MSGO with an eventual outbound message. MSGO contains also the OFF portion of the current network time to allow continuous correction of clock drift on the outer node.
  
 
-**MSGI Message**
+**MSGI PDU**
 
-The MSGI message has the following structure:
+The MSGI has the following structure:
 
 ![MSGI Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGIMessageStructure.png)
 
@@ -253,9 +232,9 @@ The MSGI message has the following structure:
 
 The purpose of the MSGI message is to allow a node to deliver a message to an inner node. Even when no message needs to be delivered inbound a node should send a MSGI with a MSGILEN zero, this will allow the inner node to know when to send an eventual MSGO. It also works as a keep alive to let the inner node know that the outer node is still there.
 
-**MSGO Message**
+**MSGO PDU**
 
-The MSGO message has the following structure:
+The MSGO has the following structure:
 
 ![MSGO Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGOMessageStructure.png)
 
