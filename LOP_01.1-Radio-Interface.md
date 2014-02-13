@@ -74,6 +74,7 @@ Where **block**, **frame** and **slot** are the current network time.
 Once a slot for communication between two nodes starts they normally both need to communicate, with the exception of operations on the BCH which is a broadcast channel in which only the inner node 
 transmits. Duplexing is done in TDD (Time Division Duplexing) and it's the outer node that always sends data first. The duplexing time is not fixed but the outbound traffic starts as soon as the inner node is done sending the inbound traffic. This further reduces power consumption as both nodes can go idle after the minimum time required by the transaction, which varies depending on the payload size and the signal quality.
 
+![Duplexing Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Duplexing_Timing.png)
 
 ### PDU
 
