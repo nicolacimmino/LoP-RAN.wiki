@@ -15,6 +15,16 @@
 
 ### ATTX
 
+ATTX aa.aa.aa.aa message
+
+**aa.aa.aa.aa** is the destination address. Nodes with a DAP!=0 can only send to 00.00.00.00 (inbound traffic to the AP).
+
 ### ATRX
+
+
+ATRX aa.aa.aa.aa message
+
+**aa.aa.aa.aa** is the sender address. Nodes with a DAP!=0 will only receive messages from 00.00.00.00 (outbound traffic from the AP).
+
 
 ### ATDI
