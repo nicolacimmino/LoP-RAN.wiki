@@ -24,7 +24,7 @@ A **DAP** that is the Distance from Access Point. DAP increases moving towards o
 
 An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is they contain all the information needed to to route a message to and from such an address, in this way nodes don't need to store and maintain routing tables. The actual length of the address depends on MAX_NODE_SPLIT and MAX_DAP and is documented in the addressing section. The addresses in the example picture are based on a MAX_NODE_SPLIT=4 and MAX_DAP=8.
  
-## §2 L2 Data Link
+## §2 Data Link Layer (L2)
 
 The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. 
 
@@ -91,7 +91,7 @@ The PDU structure is shown in the picture below.
 **CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself.
 
 
-## §3 L3 Network
+## §3 Network Layer (L3)
 
 The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
 
