@@ -20,6 +20,14 @@ The AT command has the sole purpose to test the node presence on a serial port. 
     AT
     OK
 
+### ATID?
+
+Returns information that identifies the device as an LoP node. The response starts always with a "LoP-RAN" string followed by the version of the radio firmware. Example:
+
+    ATID?
+    LoP-RAN RadioFW 0.1
+
+
 ### ATNT?
 
 Checks if the the node is connected to a network. The response is a single digit value with the following meaning:
@@ -33,6 +41,20 @@ No messages can be received before ATNT? returns 1. Example:
     1
     OK
 
+### ATIPW?
+
+Returns the signal power used on the inner link. The power is expressed as a single digit number with the following meaning:
+
+    0 -18 dBm
+    1 -12 dBm
+    2 -6 dBm
+    4 0 dBm
+
+Example:
+
+    ATIPW?
+    0
+    OK
 
 ### ATDAP?
 
