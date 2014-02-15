@@ -21,8 +21,8 @@ The AT command has the sole purpose to test the node presence on a serial port. 
 
 Checks if the the node is connected to a network. The response is a single digit value with the following meaning:
 
-    0  The radio is isolated
-    1  The radio is connected to a LoP-RAN network
+    **0**  The radio is isolated
+    **1**  The radio is connected to a LoP-RAN network
 
 No messages can be received before ATNT? returns 1. Example:
 
