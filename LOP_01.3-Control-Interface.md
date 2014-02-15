@@ -21,8 +21,8 @@ The AT command has the sole purpose to test the node presence on a serial port. 
 
 Checks if the the node is connected to a network. The response is a single digit value with the following meaning:
 
-    **0**  The radio is isolated
-    **1**  The radio is connected to a LoP-RAN network
+    0  The radio is isolated
+    1  The radio is connected to a LoP-RAN network
 
 No messages can be received before ATNT? returns 1. Example:
 
@@ -33,22 +33,51 @@ No messages can be received before ATNT? returns 1. Example:
 
 ### ATDAP?
 
-Returns the the DAP (Distance from Access Point) of the node.
+Returns the the DAP (Distance from Access Point) of the node. DAP is 0 for the AP and increases moving outbound. Example:
 
-### ATAP1
+    ATDAP?
+    1
+    OK
+
+### ATAPn
+
+Sets the node as an AP. This is a non-volatile setting, once you have set a node as AP it will act as an AP even after restart or power-cycle. To set a node as an AP n needs to be 1, setting n to zero will return the node to normal node status. Example:
+
+    ATAP1
+    OK
+
 
 ### ATTX
 
-ATTX aa.aa.aa.aa message
+Transmits a message. Nodes with a DAP>0 can only send inbound messages towards the AP, so the ATTX command doesn't require am address parameter for these nodes. An example is shown below:
 
-**aa.aa.aa.aa** is the destination address. Nodes with a DAP!=0 can only send to 00.00.00.00 (inbound traffic to the AP).
+    ATTX This is a test message
+    OK
+
+Message can contain any ASCII char except null (ASCII 0) and CR or LF (ASCII 10 and 13), either CR or LF indicate end of the message.
+
+For the AP (DAP=0) the only possibility is to send outbound messages, since there are several outbound nodes, the address is needed for the AP with each ATTX command. Example:
+
+    ATTX 12 This is a test message
+    OK
 
 ### ATRX
 
+This ATRX is not a command sent from the node user but comes unsolicited from the node as soon as a new message is available. For the Access Point it contains also the address from which the message was received. Example:
 
-ATRX aa.aa.aa.aa message
+    ATRX 12 This is a test message
+    
 
-**aa.aa.aa.aa** is the sender address. Nodes with a DAP!=0 will only receive messages from 00.00.00.00 (outbound traffic from the AP).
+For other nodes the address is not preset as the message can originate only from the Access Point. Example:
+
+    ATRX This is a test message
+   
 
 
-### ATDI
+### ATDIn
+
+Enables or disable diagnostics messages. To enable diagnostic messages n must be set to 1, to disable to 0. For a complete list of diagnostic messages and their meaning see relevant document "Diagnostic Interface". Example:
+
+    ATDI1
+    OK
+
