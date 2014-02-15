@@ -23,6 +23,8 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 |ATAPn|Sets this node to act as an Access Point.|
 |ATTX|Sends a message.|
 |ATRX|Notifies the reception of a message.|
+|ATRXn|Enables and disable message reception notifications.|
+|ATRX?|Retrieves pending messages in the receive buffer.|
 |ATDIn|Enables and disables diagnostic messages.|
 |ATONL?|Gets the ONL (Outer Neighbours List).|
 
@@ -122,10 +124,30 @@ For other nodes the address is not preset as the message can originate only from
     ATRX This is a test message
    
 
+### ATRXn
+
+Enables or disables notification of received messages. To enable the notification n must be 1, to disable 0. Example:
+
+    ATRX0
+    OK
+
+### ATRX?
+
+Retrieves eventual received messages. This command returns messages only if the notifications are disabled (ATRX0). Example:
+
+    ATRX?
+    Test message
+    OK
+
+In the AP the message is also preceded by the sender address as in the following example:
+
+    ATRX?
+    12 Test message
+    OK
 
 ### ATDIn
 
-Enables or disable diagnostics messages. To enable diagnostic messages n must be set to 1, to disable to 0. For a complete list of diagnostic messages and their meaning see relevant document "Diagnostic Interface". Example:
+Enables or disables diagnostics messages. To enable diagnostic messages n must be set to 1, to disable to 0. For a complete list of diagnostic messages and their meaning see relevant document "Diagnostic Interface". Example:
 
     ATDI1
     OK
