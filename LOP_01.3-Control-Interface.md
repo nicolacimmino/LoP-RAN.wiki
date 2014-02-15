@@ -14,17 +14,17 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 
 | Command  | Description           |
 | --- | --- | 
-|AT||
-|ATID?||
-|ATNT?||
-|ATIPW?||
-|ATDAP?||
-|ATADD?||
-|ATAPn||
-|ATTX||
-|ATRX||
-|ATDIn||
-|ATONL?||
+|AT|Tests device presence.|
+|ATID?|Gets and id of the device.|
+|ATNT?|Gets the network status.|
+|ATIPW?|Gets the power used on the inbound link.|
+|ATDAP?|Get the DAP (Distance from Access Point).|
+|ATADD?|Gets the address assigned to this node.|
+|ATAPn|Sets this node to act as an Access Point.|
+|ATTX|Sends a message.|
+|ATRX|Notifies the reception of a message.|
+|ATDIn|Enables and disables diagnostic messages.|
+|ATONL?|Gets the ONL (Outer Neighbours List).|
 
 
 ## AT Commands
