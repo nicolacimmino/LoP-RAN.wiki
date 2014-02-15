@@ -114,3 +114,14 @@ Enables or disable diagnostics messages. To enable diagnostic messages n must be
     ATDI1
     OK
 
+### ATONL?
+
+Returns the ONL (Outer Neighbours List) that reports basic information about each outer node served by this node. Each node is represented in a line where the following values are reported separated by a comma:
+
+    tx_power,slot,TTL,address
+
+Example:
+
+    ATONL?
+    0,3,9720,12
+    0,4,9745,13
