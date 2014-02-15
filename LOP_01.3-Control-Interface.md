@@ -9,7 +9,19 @@
 
 ##Descripton
 
-A LoP-RAN node can be controlled trough a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages.
+A LoP-RAN node can be controlled trough a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages. The following table summarizes all available AT commands, they are detailed one by one in the following chapter.
+
+AT
+ATID?
+ATNT?
+ATIPW?
+ATDAP?
+ATADD?
+ATAPn
+ATTX
+ATRX
+ATDIn
+ATONL?
 
 ## AT Commands
 
