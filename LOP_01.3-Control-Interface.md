@@ -64,6 +64,14 @@ Returns the the DAP (Distance from Access Point) of the node. DAP is 0 for the A
     1
     OK
 
+### ATADD?
+
+Returns the address assigned to this node. The address is a single number of a variable number of digits. Example:
+
+    ATADD?
+    12
+    OK
+
 ### ATAPn
 
 Sets the node as an AP. This is a non-volatile setting, once you have set a node as AP it will act as an AP even after restart or power-cycle. To set a node as an AP n needs to be 1, setting n to zero will return the node to normal node status. Example:
