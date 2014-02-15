@@ -9,11 +9,31 @@
 
 ##Descripton
 
+A LoP-RAN node can be controlled trough a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages.
+
 ## AT Commands
+
+### AT
+
+The AT command has the sole purpose to test the node presence on a serial port. If the node is present and the control interface ready to serve the AT command will be answered by an OK.
 
 ### ATNT?
 
+Checks if the the node is connected to a network. The response is a single digit value with the following meaning:
+
+    0  The radio is isolated
+    1  The radio is connected to a LoP-RAN network
+
+No messages can be received before ATNT? returns 1. Example:
+
+    ATNT?
+    1
+    OK
+
+
 ### ATDAP?
+
+Returns the the DAP (Distance from Access Point) of the node.
 
 ### ATAP1
 
