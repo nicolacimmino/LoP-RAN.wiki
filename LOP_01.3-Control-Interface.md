@@ -1,4 +1,4 @@
-**Document Version:** 0.0 **Edited By:** Nicola **Date:** 12.02.2014
+**Document Version:** 0.1 **Edited By:** Nicola **Date:** 15.02.2014
 
     Copyright (C)  2014 Nicola Cimmino.
     Permission is granted to copy, distribute and/or modify this document
@@ -15,7 +15,10 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 
 ### AT
 
-The AT command has the sole purpose to test the node presence on a serial port. If the node is present and the control interface ready to serve the AT command will be answered by an OK.
+The AT command has the sole purpose to test the node presence on a serial port. If the node is present and the control interface ready to serve the AT command will be answered by an OK. Example:
+
+    AT
+    OK
 
 ### ATNT?
 
