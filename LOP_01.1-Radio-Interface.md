@@ -34,14 +34,14 @@ LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and F
 
 ![TDMA](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/TDMA.png)
 
-It should be noted the TDMA timing for the inner link and the outer link are different, so each node keeps to different TDMA current slot counters that are at a fixed offset. This is necessary as 
+It should be noted the TDMA timing for the inner link and the outer link are different, so each node keeps two different TDMA current slot counters that are at a fixed offset. This is necessary as 
 limitations in the PHY layer allow a node to only work on one frequency and communicate with one node at any given time, for this reason the offset between the inner link timing and outer link timing 
 is introduced so that a node can access fixed slot logical channels such as the BCH and ACH while still serving its outer nodes on the same slots. The diagram below clarifies the relations between inner
 link and outer link timings:
 
 ![Link Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/InnerOuterLinkTimings.png)
 
-The slots are not in scale to allow better visibility, in truth the node is idle most of the time between active slots.
+The slots are not in scale to allow better visibility, in truth the node is idle most of the time.
 
 Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
 while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
