@@ -12,4 +12,4 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 ## 02 Deployment
 
-02.1 [Variants](wiki/LOP-Variants)
+02.1 [Variants](wiki/Variants)
