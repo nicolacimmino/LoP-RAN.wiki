@@ -107,21 +107,18 @@ The BCHA has the following structure:
 
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHMessageStructure.png)
 
-**PRE**: Preamble
-
-**LEN**: Total message length including this byte and preamble
 
 **POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
 
-**BLOCK**: Current inner node time Block
+**DAP**: Distance from Access Point of the broadcasting node.
 
 **FRAME**: Current inner node time Frame
 
-**DAP**: Distance from access point. This figure indicates the number of hops that separate this node from the access point.
+**INFO**: Info field containing status information about the node.
 
-The purpose of the BCH message is to allow a node to discover an inner node and expecially to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
+The purpose of the BCHA message is to allow a node to discover an inner node and expecially to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
 
-Should a receiver receive a BCHS before receiving any BCH message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCH broadcast to perform ranging.
+Should a receiver receive a BCHS before receiving any BCHA message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCHA broadcast to perform ranging.
 
 
 **BCHS Datagram**
