@@ -10,3 +10,6 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 01.4 [Diagnostic Interface](wiki/LOP_01.4-Diagnostic-Interface)
 
+## 02 Deployment
+
+02.1 [Variants](wiki/LOP-Variants)
