@@ -52,7 +52,8 @@ The following logical channels are defined:
 | --- | --- | --- | --- | --- |
 | BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
 | ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
-| CCH      | Communication Channel  | *:*:2-5    | 50.block.frame.slot.00  | 51.block.frame.slot.01  |
+| CCH      | Communication Channel  | *:*:2-5    | 50.00.00.02.slot  | 51.00.00.02.slot  |
+| SCH      | Service Channel  | *:*:2-5    | 50.00.00.03.00  | 51.00.00.03.00  |
 
 
 ### PHY Pipes Hopping
