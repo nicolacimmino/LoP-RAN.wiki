@@ -23,42 +23,12 @@ Any arbitrary node in the network will have:
 * A **DAP** that is the Distance from Access Point. DAP increases moving towards outer nodes and indicates the number of hops that separate a node from the AP. This has nothing to do with physical distance, just with hops count. There is a maximum extension of the network that limits DAP to MAX_DAP. MAX_DAP and MAX_OUT_NEIGHBOURS limit the maximum theoretical amount of nodes in the network.
 
 * An **ADD** that is an Address. Addresses in LoP-RAN are self routing, that is they contain all the information needed to to route a message to and from such an address, in this way nodes don't need to store and maintain routing tables. The actual length of the address depends on MAX_OUT_NEIGHBOURS and MAX_DAP and is documented in the addressing section. The addresses in the example picture are based on a MAX_OUT_NEIGHBOURS=4 and MAX_DAP=8.
- 
-## §2 Data Link Layer (L2)
 
-The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. LoP-RAN Data Link Layer extends  the features of the data link layer provided by the underlying RF chip and, in particular, it allows for a larger MTU and provides a duplexing support suitable to reduce power consumption. 
+## §2 Physical Layer (L1)
 
-### Duplexing
+### §2.1 TDMA 
 
-When two nodes need to communicate, with the exception of operations on special broadcast channels in which only one node transmits, they need to agree on how to share the channel resource. Duplexing is done in TDD (Time Division Duplexing) and it's the outer node that always sends data first. The duplexing time is not fixed but the outbound traffic starts as soon as the inner node is done sending the inbound traffic. This further reduces power consumption as both nodes can go idle after the minimum time required by the transaction, which varies depending on the payload size and the signal quality.
-
-![Duplexing Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Duplexing_Timing.png)
-
-A RTX Guard period is introduced to leave time for the radios to switch from RX to TX mode without risking to lose the first part of the communication.
-
-### L2-PDU
-
-The L2-PDU structure is shown in the picture below.
-
-![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
-
-**Preamble** Is a fixed sequence of four bytes representing the value 0x55AA55AA. The preamble allows L2 to frame correctly messages coming from the underlying layer.
-
-**Length** This is one byte representing the length of L2-PDU, expressed in bytes, including the preamble, this byte and all following data. The maximum length is limited to L2_MAX_PDU_SIZE bytes.
-
-**L2-SDU** This is the SDU, the actual payload, carried on behalf of the higher layer. Length is variable. 
-
-**CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself. CRC is not mandatory in all versions of LoP-RAN.
-
-While the RF chip provides already for preamble and CRC, LoP-RAN needs to introduce its own preamble and CRC. The preamble is needed to frame correctly the data stream since this will be made of several frames of the underlying layer. The CRC, for the same reason, is needed to ensure that all fragments of the frame are present. A short 8 bits CRC has been selected since the underlying layer provides already for data integrity, 8 bits have been deemed sufficient to detect the eventual absence of complete blocks of data.
-
-## §3 Network Layer (L3)
-
-The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
-
-### §3.1 TDMA 
-
-LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
+LoP-RAN makes use of TDMA (Time Division Multiple Access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
 
 ![TDMA](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/TDMA.png)
 
@@ -87,7 +57,38 @@ The following logical channels are defined:
 ### §3.2 PHY Pipes Hopping
 
 Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. The pipes hopping scheme uses the pipes addresses shown in the table above.
+ 
+## §3 Data Link Layer (L2)
 
+The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. LoP-RAN Data Link Layer extends  the features of the data link layer provided by the underlying RF chip and, in particular, it allows for a larger MTU and provides a duplexing support suitable to reduce power consumption. 
+
+### Duplexing
+
+When two nodes need to communicate, with the exception of operations on special broadcast channels in which only one node transmits, they need to agree on how to share the channel resource. Duplexing is done in TDD (Time Division Duplexing) and it's the outer node that always sends data first. The duplexing time is not fixed but the outbound traffic starts as soon as the inner node is done sending the inbound traffic. This further reduces power consumption as both nodes can go idle after the minimum time required by the transaction, which varies depending on the payload size and the signal quality.
+
+![Duplexing Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Duplexing_Timing.png)
+
+A RTX Guard period is introduced to leave time for the radios to switch from RX to TX mode without risking to lose the first part of the communication.
+
+### L2-PDU
+
+The L2-PDU structure is shown in the picture below.
+
+![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
+
+**Preamble** Is a fixed sequence of four bytes representing the value 0x55AA55AA. The preamble allows L2 to frame correctly messages coming from the underlying layer.
+
+**Length** This is one byte representing the length of L2-PDU, expressed in bytes, including the preamble, this byte and all following data. The maximum length is limited to L2_MAX_PDU_SIZE bytes.
+
+**L2-SDU** This is the SDU, the actual payload, carried on behalf of the higher layer. Length is variable. 
+
+**CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself. CRC is not mandatory in all versions of LoP-RAN.
+
+While the RF chip provides already for preamble and CRC, LoP-RAN needs to introduce its own preamble and CRC. The preamble is needed to frame correctly the data stream since this will be made of several frames of the underlying layer. The CRC, for the same reason, is needed to ensure that all fragments of the frame are present. A short 8 bits CRC has been selected since the underlying layer provides already for data integrity, 8 bits have been deemed sufficient to detect the eventual absence of complete blocks of data.
+
+## §4 Network Layer (L3)
+
+The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
 
 ### §3.3 BCH
 
