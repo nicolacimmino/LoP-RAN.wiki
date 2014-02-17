@@ -28,39 +28,6 @@ Any arbitrary node in the network will have:
 
 The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. 
 
-### Channel sharing 
-
-LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
-
-![TDMA](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/TDMA.png)
-
-The diagram below depicts the timings in different phases of a node activity:
-
-![Link Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/InnerOuterLinkTimings.png)
-
-The slots are not in scale to allow better visibility, in truth the node is idle most of the time.
-
-Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
-while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
-to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
-prior knowledge of the network structure and current status.
-
-The following logical channels are defined:
-
-
-| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
-| --- | --- | --- | --- | --- |
-| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
-| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
-| CCH      | Communication Channel  | *:*:2-5    | 50.00.00.02.slot  | 51.00.00.02.slot  |
-| SCH      | Service Channel  | *:*:2-5    | 50.00.00.03.00  | 51.00.00.03.00  |
-
-
-### PHY Pipes Hopping
-
-Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. The pipes hopping scheme uses the pipes addresses shown in the table above.
-
-
 ### Duplexing
 
 Once a slot for communication between two nodes starts they normally both need to communicate, with the exception of operations on the BCH which is a broadcast channel in which only the inner node 
@@ -87,7 +54,40 @@ The PDU structure is shown in the picture below.
 
 The network layer is concerned with providing addressing and routing of messages between nodes in the netwok. Below are discussed all L3-PDUs grouped by logical channel on which they can be used. 
 
-### §3.1 BCH
+### §3.1 TDMA 
+
+LoP-RAN makes use of a combination of TDMA (Time Division Multiple Access) and FDMA (Frequency Division Multiple access) to share the common radio resource among nodes.Each given radio channel is divided into logical channels, each logical channel has a specific purpose. The diagram below depicts the TDMA scheme for the allocation of logical channels.
+
+![TDMA](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/TDMA.png)
+
+The diagram below depicts the timings in different phases of a node activity:
+
+![Link Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/InnerOuterLinkTimings.png)
+
+The slots are not in scale to allow better visibility, in truth the node is idle most of the time.
+
+Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
+while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
+to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
+prior knowledge of the network structure and current status.
+
+The following logical channels are defined:
+
+
+| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
+| --- | --- | --- | --- | --- |
+| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
+| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
+| CCH      | Communication Channel  | *:*:2-5    | 50.00.00.02.slot  | 51.00.00.02.slot  |
+| SCH      | Service Channel  | *:*:n-1    | 50.00.00.03.00  | 51.00.00.03.00  |
+
+
+### §3.2 PHY Pipes Hopping
+
+Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. The pipes hopping scheme uses the pipes addresses shown in the table above.
+
+
+### §3.3 BCH
 
 The BCH is the logical channel that provides the means for a node to:
 
@@ -130,7 +130,7 @@ The BCHS has the following structure:
 **OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
 
 
-### §3.2 ACH 
+### §3.4 ACH 
 
 The ACH is the logical channel that provides the means for a node to:
 
@@ -188,7 +188,7 @@ The REGACK has the following structure:
 The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
 
 
-### §3.3 CCH 
+### §3.5 CCH 
  
 The CCH is the logical channel that provides the means for a node to:
 
