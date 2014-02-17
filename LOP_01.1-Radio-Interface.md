@@ -26,7 +26,7 @@ Any arbitrary node in the network will have:
  
 ## §2 Data Link Layer (L2)
 
-The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. 
+The Data Link Layer is concerned with providing communication on a direct link between two adjacent nodes. Additionally it guarantees the integrity of the data. LoP-RAN Data Link Layer extends  the features of the data link layer provided by the underlying RF chip and, in particular, it allows for a larger MTU and provides a duplexing support suitable to reduce power consumption. 
 
 ### Duplexing
 
@@ -35,7 +35,7 @@ transmits. Duplexing is done in TDD (Time Division Duplexing) and it's the outer
 
 ![Duplexing Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Duplexing_Timing.png)
 
-### PDU
+### L2-PDU
 
 The PDU structure is shown in the picture below.
 
@@ -49,6 +49,7 @@ The PDU structure is shown in the picture below.
 
 **CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself.
 
+While the RF chip provides already for preamble and CRC, LoP-RAN needs to introduce its own preamble and CRC. The preamble is needed to frame correctly the data stream since this will be made of several frames of the underlying layer. The CRC, for the same reason, is needed to ensure that all fragments of the frame are present. A short 8 bits CRC has been selected since the underlying layer provides already for data integrity, 8 bits have been deemed sufficient to detect the eventual absence of complete blocks of data.
 
 ## §3 Network Layer (L3)
 
