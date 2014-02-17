@@ -41,12 +41,12 @@ The slots are not in scale to allow better visibility, in truth the node is idle
 The following logical channels are defined:
 
 
-| Channel  |         Name           | Time Mask  | Outbound pipe  | Inbound pipe  |
+| Channel  |         Name           | SLOT# | Outbound pipe  | Inbound pipe  |
 | --- | --- | --- | --- | --- |
-| BCH      | Broadcast Channel      | *:*:0      | 50.00.00.00.00          | none                 |
-| ACH      | Access Channel         | *:0:1      | 50.00.00.01.00          | 51.00.00.01.00          |
-| CCH      | Communication Channel  | *:*:2-5    | 50.00.00.02.slot  | 51.00.00.02.slot  |
-| SCH      | Service Channel  | *:*:n-1    | 50.00.00.03.00  | 51.00.00.03.00  |
+| BCH      | Broadcast Channel      | 0      | 50.00.00.00.00          | none                 |
+| ACH      | Access Channel         | 1      | 50.00.00.01.00          | 51.00.00.01.00          |
+| CCH      | Communication Channel  | 2 -> SLOTS_COUNT-2    | 50.00.00.02.slot  | 51.00.00.02.slot  |
+| SCH      | Service Channel  | SLOTS_COUNT-1    | 50.00.00.03.00  | 51.00.00.03.00  |
 
 ### §2.2 MAC Address Hopping
 
