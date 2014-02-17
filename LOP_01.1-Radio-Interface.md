@@ -30,24 +30,25 @@ The Data Link Layer is concerned with providing communication on a direct link b
 
 ### Duplexing
 
-Once a slot for communication between two nodes starts they normally both need to communicate, with the exception of operations on the BCH which is a broadcast channel in which only the inner node 
-transmits. Duplexing is done in TDD (Time Division Duplexing) and it's the outer node that always sends data first. The duplexing time is not fixed but the outbound traffic starts as soon as the inner node is done sending the inbound traffic. This further reduces power consumption as both nodes can go idle after the minimum time required by the transaction, which varies depending on the payload size and the signal quality.
+When two nodes need to communicate, with the exception of operations on special broadcast channels in which only one node transmits, they need to agree on how to share the channel resource. Duplexing is done in TDD (Time Division Duplexing) and it's the outer node that always sends data first. The duplexing time is not fixed but the outbound traffic starts as soon as the inner node is done sending the inbound traffic. This further reduces power consumption as both nodes can go idle after the minimum time required by the transaction, which varies depending on the payload size and the signal quality.
 
 ![Duplexing Timings](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/Duplexing_Timing.png)
 
+A RTX Guard period is introduced to leave time for the radios to switch from RX to TX mode without risking to lose the first part of the communication.
+
 ### L2-PDU
 
-The PDU structure is shown in the picture below.
+The L2-PDU structure is shown in the picture below.
 
 ![L2 PDU](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/L2PDU.png)
 
-**Preamble** Is a fixed squence of four bytes repesenting that value 0x55AA55AA. The preamble allows L2 to frame correctly messages coming from the undelying pysical layer.
+**Preamble** Is a fixed sequence of four bytes representing the value 0x55AA55AA. The preamble allows L2 to frame correctly messages coming from the underlying layer.
 
-**Lengrh** This is one byte representing the length of L2-PDU, expressed in bytes, including the preamble, this byte and all following. The maximum length is limited to L2_MAX_PDU_SIZE bytes.
+**Length** This is one byte representing the length of L2-PDU, expressed in bytes, including the preamble, this byte and all following data. The maximum length is limited to L2_MAX_PDU_SIZE bytes.
 
 **L2-SDU** This is the SDU, the actual payload, carried on behalf of the higher layer. Length is variable. 
 
-**CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself.
+**CRC** This is an 8-bits CRC calculated on all the bytes in the PDU excluding the CRC itself. CRC is not mandatory in all versions of LoP-RAN.
 
 While the RF chip provides already for preamble and CRC, LoP-RAN needs to introduce its own preamble and CRC. The preamble is needed to frame correctly the data stream since this will be made of several frames of the underlying layer. The CRC, for the same reason, is needed to ensure that all fragments of the frame are present. A short 8 bits CRC has been selected since the underlying layer provides already for data integrity, 8 bits have been deemed sufficient to detect the eventual absence of complete blocks of data.
 
