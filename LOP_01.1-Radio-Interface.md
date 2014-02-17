@@ -38,11 +38,6 @@ The diagram below depicts the timings in different phases of a node activity:
 
 The slots are not in scale to allow better visibility, in truth the node is idle most of the time.
 
-Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
-while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
-to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
-prior knowledge of the network structure and current status.
-
 The following logical channels are defined:
 
 
@@ -53,10 +48,17 @@ The following logical channels are defined:
 | CCH      | Communication Channel  | *:*:2-5    | 50.00.00.02.slot  | 51.00.00.02.slot  |
 | SCH      | Service Channel  | *:*:n-1    | 50.00.00.03.00  | 51.00.00.03.00  |
 
-
-### §3.2 PHY Pipes Hopping
+### §2.2 MAC Address Hopping
 
 Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. The pipes hopping scheme uses the pipes addresses shown in the table above.
+
+### §2.3 Frequency reuse
+
+Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
+while a node is communicating with its outer nodes its inner node may also be communicating, using different frequencies reduces the need to negotiate among each other time slots. As opposed
+to traditional planned networks there is no fixed frequency reuse scheme in LoP-RAN, each node determines the frequency most suitable for operation based on environment monitoring and without
+prior knowledge of the network structure and current status.
+
  
 ## §3 Data Link Layer (L2)
 
