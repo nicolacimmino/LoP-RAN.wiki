@@ -12,9 +12,11 @@ An address in in LoP-RAN designates in a unique way a node but it also defines t
 
 ## Address
 
-An address is a string of bits of a predefined length. The actual numerical length, known as ADDRESS_LEN depends on the specific LoP-RAN deployment, we will discuss here the general form with specific examples where appropriate.
+An address is a string of bits of a predefined length. The actual numerical length in bits, known as ADDRESS_LEN depends on the specific LoP-RAN deployment, we will discuss here the general form with specific examples where appropriate. Each node is assigned an address during registration with the inner node and cannot be decided by the outer node nor it can be fixed.
 
-Each node is assigned an ID during registration with the inner node, this ID is not globally unique but is unique only to the inner node. The address of each node is the concatenation of the IDs of the nodes traversed by a message from that node until it reaches the AP.
+Address structure:
+
+
 
 
 
