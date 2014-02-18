@@ -22,5 +22,5 @@ The **Address Map** is a sequence long ADDRESS_LEN/4 bits and contains a descrip
 
 Following are ADDRESS_LEN bits of the actual **ADDRESS**. Bits in the address refer to increasing DAPs starting from the lsb with DAP=1. As shown in the more detailed diagram below:
 
-
+![Address Detail](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/AddressStructureDetail.png)
 
