@@ -20,7 +20,12 @@ An address has the following structure:
 
 The **Address Map** is a sequence long ADDRESS_LEN/4 bits and contains a description of the width of the address at each DAP. A 1 indicates 8 bits and 0 4 bits.
 
-Following are ADDRESS_LEN bits of the actual **ADDRESS**. Bits in the address refer to increasing DAPs starting from the lsb with DAP=1. As shown in the more detailed diagram below:
+Following are ADDRESS_LEN bits of the actual **ADDRESS**. Bits in the address refer to increasing DAPs starting from the lsb with DAP=1. 
+
+The diagram below represents and example of address for a deployment with ADDRESS_LEN=32 and, consequently, an address map  bits long, the address reported as example is that of a node with DAP=3.
 
 ![Address Detail](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/AddressStructureDetail.png)
 
+If we consider the address map first, starting from m0 we see that the address portion relative to DAP=1 is 8 bits (m0 is 1). This means that the AP (DAP=0) can have maximum 256 outer nodes. The following bits, m1 and m2 are zero so this means that the address portion for DAP=2 and DAP=3 is 4 bits wide each, so nodes that DAP=1 and DAP=2 can have maximum 16 outer nodes.
+
+Moving to the address bits a0-a7 amount to the "76" portion (node with DAP=1 portion of the address), a8-a11 account for the 6 and a12-a15 for the 2.  
