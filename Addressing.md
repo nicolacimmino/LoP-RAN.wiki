@@ -44,3 +44,14 @@ On interfaces not meant for humans, such as AT commands for serial control of th
 
 Since LoP-RAN is always a tree network routing is involved only when delivering messages outbound, for inbound routing every node has only one inner link to choose from. In outbound message routing a node must always look at the portion of the address that corresponds to it's outer nodes DAP or, in other words to its DAP+1. Once the portion of the address is determined it will forward the message to the node that has this address. The process will repeat until the identified portion of address is zero, which means the message has reached its destination and should be exposed to the higher layer.
 
+The example below presumes an AP that needs to send a message to 6.76, a node with DAP=2. The AP will have to forward the message to a suitable node with DAP=1 since it cannot communicate directly with a node with DAP=2. So it will look into the address map the bit corresponding to DAP=1 (m0) and since this is set to 1 it will know it has to look at the lower 8 bits of the address (a0-a7), these amount to 76 so it will forward the message to its outer node with address 76.
+
+![Routing Example](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/RoutingDAP0.png)
+
+Node 76 will receive the message and will start to look at the address map. Since this node has DAP=1 it needs to forward messages to nodes with DAP=2, it needs first to look at bit for DAP=1 in the address map that will tell it to ignore the first 8 bits of the address, it will then look at m1 that will tell it that the address is 4 bits wide. It will at this point take a8-a11 that amount to 6 and forward the message to it's outer node with address 6.
+
+![Routing Example](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/RoutingDAP1.png)
+
+Finally the next node, with a DAP=3 will receive the message. As the others it will proceed to scan the address map and learn from there that it needs to skip the lower 8+4 bits of the address, it will also learn that its outer node would have an address 4 bits long so it will take address bits a12 to a15. Sinnce these amount to zero the message has come to destination and should be presented to the upper layer in this node.
+
+![Routing Example](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/RoutingDAP2.png)
