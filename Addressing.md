@@ -22,6 +22,12 @@ An address is a sequence of ADDRESS_LEN bits. The bit-stream is partitioned in a
 
 Each couple of bits in the address map, starting from the lsb for DAP=1 and for growing DAPs towards the msb, indicate the token length for a give DAP. The following values are possible for the two bits:
 
+| BITn+1 |         BITn           | Token size (bits) |
+| --- | --- | --- ||
+| 0      | 0      | DAP above MAX_DAP      |
+| 0      | 1      | 2      |
+| 1      | 0      | 4      |
+| 1      | 1      | 8      |
 
 
 An address has the following structure:
