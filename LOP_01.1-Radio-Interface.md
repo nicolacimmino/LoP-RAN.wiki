@@ -113,11 +113,9 @@ The BCHA has the following structure:
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHMessageStructure.png)
 
 
-**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+**POWER**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
 
 **DAP**: Distance from Access Point of the broadcasting node.
-
-**FRAME**: Current inner node time Frame
 
 **INFO**: Info field containing status information about the node.
 
@@ -147,7 +145,7 @@ The BCHS has the following structure:
 
 ![BCH Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/BCHSMessageStructure.png)
 
-**OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, in well below 1mS since re-transmission in case of error is not in use this represents a fix offset for all nodes.
+**OFF**: The offset, in mS, within the Frame at the moment of sending the message. This allows to more accurately sync the network time. The only uncertainty is the radio time which, for a message as short as the BCHS, is minimal and since re-transmission in case of error is not in use this represents a fix offset for all nodes.
 
 
 ### §3.4 ACH 
@@ -171,13 +169,11 @@ The REG has the following structure:
 
 ![REG Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGMessageStructure.png)
 
-**PRE**: Preamble
-
-**LEN**: Total message length including this byte and preamble
-
-**POW**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
+**POWER**: Power used for this transmission, values are 0 to 4 with zero being the lowest power.
 
 **TOKEN**: A random token to identify the REGACK as ours in case of multiple nodes registering.
+
+**LATOKEN**: A token for the previously leased address. If this is the fist time we connect this inner node or if the address lease has expired this value should be zero. In all other cases it should be the same LATOKEN returned by the previous REGACK in order to preserve the same address.
 
 The purpose of the REG message is to allow a node to let his presence known to an inner node and to have radio resources allocated to it in order to access the CCH. Power is included in this message so that also the inner node is made aware of the result of the ranging operation.
 
@@ -189,21 +185,13 @@ The REGACK has the following structure:
 
 ![REGACK Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/REGACKMessageStructure.png)
 
-**PRE**: Preamble
-
-**LEN**: Total message length including this byte and preamble
-
 **TOKEN**: The random token send from the outer node with the REG
 
-**RMBLOCK**: Resource Mask Block. The Block assigned for communication with the outer node. A value of -1 (0xFE) indicates any block
+**ALTOKEN**: The address lease token. In case of connection loss this token should be provided again in the REG message in order to get the same address reissued, providing the lease has not expired.
 
-**RMFRAME**: Resource Mask Frame. The Frame assigned for communication with the outer node. A value of -1 (0xFE) indicates any block
+**CSLOT**: CCH slot. The slot assigned to us for communication on the CCH channel.
 
-**RMSLOT**: Resource Mask Frame. The Slot assigned for communication with the outer node. A value of -1 (0xFE) is invalid here as it would cover multiple slots.
-
-**ALEN**: The length, in bytes of the address.
-
-**ADDn**: The bytes of the address. This is a variable length address (VLA), see section on VLA for more information about addresses.
+**ADDRESS**: The full address assigned to the requesting node. The length is ADDRESS_LEN.
 
 The purpose of the REGACK message is to provide the outer node with information about the radio resources that have been allocated to it. Once this information is known the outer node can access the CCH on the allotted resources.
 
