@@ -173,7 +173,7 @@ The REG has the following structure:
 
 **TOKEN**: A random token to identify the REGACK as ours in case of multiple nodes registering.
 
-**LATOKEN**: A token for the previously leased address. If this is the fist time we connect this inner node or if the address lease has expired this value should be zero. In all other cases it should be the same LATOKEN returned by the previous REGACK in order to preserve the same address.
+**ALTOKEN**: A token for the previously leased address. If this is the fist time we connect this inner node or if the address lease has expired this value should be zero. In all other cases it should be the same LATOKEN returned by the previous REGACK in order to preserve the same address.
 
 The purpose of the REG message is to allow a node to let his presence known to an inner node and to have radio resources allocated to it in order to access the CCH. Power is included in this message so that also the inner node is made aware of the result of the ranging operation.
 
