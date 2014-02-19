@@ -24,31 +24,27 @@ Each couple of bits in the address map, starting from the lsb for DAP=1 and for 
 
 | BITn+1 |         BITn           | Token size (bits) |
 | --- | --- | --- ||
-| 0      | 0      | DAP above MAX_DAP      |
+| 0      | 0      | 0 (no route)      |
 | 0      | 1      | 2      |
 | 1      | 0      | 4      |
 | 1      | 1      | 8      |
 
 
-An address has the following structure:
+The diagram below represents and example of address for a deployment with ADDRESS_LEN=16 and and address map as shown (00101011b). From the address mask the following is known:
 
-The **Address Map** is a sequence long ADDRESS_LEN/4 bits and contains a description of the width of the address at each DAP. A 1 indicates 8 bits and 0 4 bits.
-
-Following are ADDRESS_LEN bits of the actual **ADDRESS**. Bits in the address refer to increasing DAPs starting from the lsb with DAP=1. 
-
-The diagram below represents and example of address for a deployment with ADDRESS_LEN=32 and, consequently, an address map  bits long, the address reported as example is that of a node with DAP=3.
+ MAX_DAP=3 because the bits for DAP=4 (m6, m7) are both zero.
+ Address tokens for DAP=1 are 8 bits long (m0, m1 are 11b).
+ Address tokens for DAP=2,3 are 4 bits long (m2,m3 and m4,m5 are 10b).
 
 ![Address Detail](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/AddressStructureDetail.png)
 
-If we consider the address map first, starting from m0 we see that the address portion relative to DAP=1 is 8 bits (m0 is 1). This means that the AP (DAP=0) can have maximum 256 outer nodes. The following bits, m1 and m2 are zero so this means that the address portion for DAP=2 and DAP=3 is 4 bits wide each, so nodes that DAP=1 and DAP=2 can have maximum 16 outer nodes.
-
-Moving to the address bits a0-a7 amount to the "76" portion (node with DAP=1 portion of the address), a8-a11 account for the 6 and a12-a15 for the 2.  
+The address represented is for a DAP=3 node.
 
 ### Notation
 
 Addresses are represented, for human readability, in a dotted notation with figures on the right representing the address portion of the node with DAP=1 and increasing DAP towards the left. So, for isntance, a node with DAP=1 could have address 76, its outer node 6.76 and the outer node of this one 2.6.76.
 
-Internally and on the radio interfaces addresses are always carried as simple bit streams along with the address map, without the address map it's not possible to decode an address represented as a bit stream.
+Internally and on the radio interfaces addresses are always carried as simple bit streams that can be interpreted in the correct token by knowing the address map.
 
 On interfaces not meant for humans, such as AT commands for serial control of the radio, addresses are represented as a HEX ASCII strings to speed up command line parsing and in general simplify the handling.
 
