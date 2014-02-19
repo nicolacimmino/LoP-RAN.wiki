@@ -18,7 +18,7 @@ An address is a string of bits of a predefined length. The actual numerical leng
 
 ### Structure
 
-An address is a sequence of ADDRESS_LEN bits. The bit-stream is partitioned in address tokens according to an address map, each token is unique, in the network, among all nodes with the same DAP. The address map is never sent over the air, it's a fixed map that depends only on the network type.
+An address is a sequence of ADDRESS_LEN bits. The bit-stream is partitioned in address tokens according to an address map. The address map is never sent over the air, it's a fixed map that depends only on the network type.
 
 Each couple of bits in the address map, starting from the lsb for DAP=1 and for growing DAPs towards the msb, indicate the token length for a give DAP. The following values are possible for the two bits:
 
