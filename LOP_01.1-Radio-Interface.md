@@ -214,15 +214,11 @@ The MSGI has the following structure:
 
 ![MSGI Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGIMessageStructure.png)
 
-**PRE**: Preamble
+**MSGLEN**: Total length of the inbound message.
 
-**LEN**: Total message length including this byte and preamble
+**DATA**: A string of MSGLEN bytes containing the actual inbound message.
 
-**MSGILEN**: Total length of the inbound message.
-
-**MSGDATA**: A string of MSGILEN bytes containing the actual inbound message.
-
-The purpose of the MSGI message is to allow a node to deliver a message to an inner node. Even when no message needs to be delivered inbound a node should send a MSGI with a MSGILEN zero, this will allow the inner node to know when to send an eventual MSGO. It also works as a keep alive to let the inner node know that the outer node is still there.
+The purpose of the MSGI message is to allow a node to deliver a message to an inner node. Even when no message needs to be delivered inbound a node should send a MSGI with a MSGLEN zero, this will allow the inner node to know when to send an eventual MSGO. It also works as a keep alive to let the inner node know that the outer node is still there.
 
 **MSGO Datagram**
 
@@ -230,14 +226,10 @@ The MSGO has the following structure:
 
 ![MSGO Message](https://raw.github.com/nicolacimmino/LoP-RAN/develop/Documentation/Diagrams/MSGOMessageStructure.png)
 
-**PRE**: Preamble
+**OFF**: Current network time OFF. This can be used by the outer node to tune its internal clock without having to listen also the BCH.
 
-**LEN**: Total message length including this byte and preamble
+**MSGLEN**: Total length of the outbound message.
 
-**OFF**: Current inner node network time OFF.
+**DATA**: A string of MSGLEN bytes containing the actual inbound message.
 
-**MSGOLEN**: Total length of the outbound message.
-
-**MSGDATA**: A string of MSGOLEN bytes containing the actual inbound message.
-
-The purpose of the MSGO message is to allow a node to deliver a message to an outer node. Even when no message needs to be delivered outbound a node should send a MSGO with a MSGOLEN zero, this will work as a keep alive to let the outer node know that the inner node is still there. Addionally the presence of the current network time OFF allows the outer node to compensate at every frame for clock drift.
+The purpose of the MSGO message is to allow a node to deliver a message to an outer node. Even when no message needs to be delivered outbound a node should send a MSGO with a MSGLEN zero, this will work as a keep alive to let the outer node know that the inner node is still there. Additionally the presence of the current network time OFF allows the outer node to compensate at every frame for clock drift.
