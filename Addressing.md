@@ -12,7 +12,7 @@ An address in in LoP-RAN designates in a unique way a node but it also defines t
 
 ## §2 Address
 
-An address is a string of bits of a predefined length. The actual numerical length in bits, known as ADDRESS_LEN depends on the specific LoP-RAN deployment, we will discuss here the general form with specific examples where appropriate. Each node is assigned an address during registration with the inner node and cannot be decided by the outer node nor it can be fixed.
+An address is a string of bits of a predefined length. The actual numerical length in bits, known as ADDRESS_LEN depends on the specific LoP-RAN deployment, we will discuss here the general form with specific examples where appropriate. Each node is assigned an address during registration.
 
 ![Addresses](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/AddressingLayout.png)
 
