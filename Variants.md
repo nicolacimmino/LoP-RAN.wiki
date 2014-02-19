@@ -16,6 +16,8 @@ The Alpha variant, usually referred to also as the AlphaNet is a test variant of
 
 | Parameter | Value|
 |-----------|----------|
+|**Radio Interface**||
+|CHANNLES|48-50 @ISM-2.4GHz|
 |SLOT_DURATION|100mS|
 |SLOTS_PER_FRAME|10|
 |FRAME_DURATION|1000mS|
