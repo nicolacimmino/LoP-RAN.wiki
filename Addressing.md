@@ -18,9 +18,13 @@ An address is a string of bits of a predefined length. The actual numerical leng
 
 ### Structure
 
-An address has the following structure:
+An address is a sequence of ADDRESS_LEN bits. The bit-stream is partitioned in address tokens according to an address map, each token is unique, in the network, among all nodes with the same DAP. The address map is never sent over the air, it's a fixed map that depends only on the network type.
 
-![Address Structure](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/AddressStructure.png)
+Each couple of bits in the address map, starting from the lsb for DAP=1 and for growing DAPs towards the msb, indicate the token length for a give DAP. The following values are possible for the two bits:
+
+
+
+An address has the following structure:
 
 The **Address Map** is a sequence long ADDRESS_LEN/4 bits and contains a description of the width of the address at each DAP. A 1 indicates 8 bits and 0 4 bits.
 
