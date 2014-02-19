@@ -121,7 +121,22 @@ The BCHA has the following structure:
 
 **INFO**: Info field containing status information about the node.
 
-The purpose of the BCHA message is to allow a node to discover an inner node and expecially to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
+|Bits|Value|
+|----|-----|
+|7-4 | Network type|
+|3-1 | Not in use|
+|0| Node Full|
+
+**Bits 7-4** Indicate the type of network. The table below lists the defined network types:
+
+|Bits 7-4|Network|
+|----|-----|
+|0000b | AlphaNet|
+|0001b | LoP-RAN.a|
+
+**Node Full** if set indicates that the node has reached the maximum number of outer links and invoking a registration on  the ACH would fail.
+
+The purpose of the BCHA message is to allow a node to discover an inner node and to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
 
 Should a receiver receive a BCHS before receiving any BCHA message it could in theory synchronize to the network but it would have to use full power at all times, a much more robust client design would simply reject the sync message and wait for the next BCHA broadcast to perform ranging.
 
