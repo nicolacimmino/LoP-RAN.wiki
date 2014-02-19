@@ -233,3 +233,9 @@ The MSGO has the following structure:
 **DATA**: A string of MSGLEN bytes containing the actual inbound message.
 
 The purpose of the MSGO message is to allow a node to deliver a message to an outer node. Even when no message needs to be delivered outbound a node should send a MSGO with a MSGLEN zero, this will work as a keep alive to let the outer node know that the inner node is still there. Additionally the presence of the current network time OFF allows the outer node to compensate at every frame for clock drift.
+
+### SCH
+
+The Service CHannel is the logical channel that provides auxiliary information that is not needed for the actual network function. Info messages are broadcast on this channel repeatedly at the rate of one every slot. Messages are broadcast according to the following schedule:
+
+ 
