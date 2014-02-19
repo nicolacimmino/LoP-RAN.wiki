@@ -159,8 +159,6 @@ The ACH is located on every slot "1". The ACH timing is shown below:
 
 ![ACH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/ACH_Timing.png)
 
-The RTX Guard period allows for a small safety margin in the alignment of the two nodes and prevents the outer node starting to transmit before the inner node has started listening. The sae guard perdiod is kept before the outbound traffic starts to allow enough time for the outer node to switch to receive mode.
-
 The outer node first sends a REG message to which the inner node will reply with a REGACK containing the resources allocation map. 
 
 **REG Datagram**
@@ -206,8 +204,6 @@ The CCH is the logical channel that provides the means for a node to:
 The CCH is located on every slot other than "0" and "1" of its inner node network time. The CCH timing is shown below:
 
 ![CCH Timing](https://github.com/nicolacimmino/LoP-RAN/raw/develop/Documentation/Diagrams/CCH_Timing.png)
-
-The RTX Guard period allows for a small safety margin in the alignment of the two nodes and prevents the outer node starting to transmit before the inner node has started listening. The sae guard perdiod is kept before the outbound traffic starts to allow enough time for the outer node to switch to receive mode.
 
 The outer node first sends a MSGI message containing the eventual inbound message, if no message is available a zero length message will be transferred. The inner node will reply with a MSGO with an eventual outbound message. MSGO contains also the OFF portion of the current network time to allow continuous correction of clock drift on the outer node.
  
