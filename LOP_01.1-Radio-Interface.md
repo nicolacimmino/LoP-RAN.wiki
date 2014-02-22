@@ -48,10 +48,10 @@ The following logical channels are defined:
 | CCH      | Communication Channel  | 2 -> SLOTS_COUNT-2    | 50.00.00.02.slot  | 51.00.00.02.slot  |
 | SCH      | Service Channel  | SLOTS_COUNT-1    | 50.00.00.03.00  | 51.00.00.03.00  |
 
-### §2.2 MAC Address Hopping
+### §2.2 Extended Preamble Hopping
 
-Time division would suffice to define logical channels, anyhow misbehaving (out of sync) nodes could bring in spurious data in the legitimate transmitting node data stream. To reduce the inter-slot interference LoP-RAN makes use of an hopping scheme of the pipes offered by the Physical layer. The NRF24L01+ offers addressable pipes, these pipes are not parallel so they don't completely remove issues with interference. By using a different pipe address for each slot LoP-RAN prevents data from an out of sync slot to end up in a different slot stream. The pipes hopping scheme uses the pipes addresses shown in the table above.
-
+To prevent inter-slot interference the TDMA scheme used extends the L1 preamble with a custom extended preamble that changes at every slot, in this way eventual data from an out of sync node cannot be interleaved with the current data.
+ 
 ### §2.3 Frequency reuse
 
 Each node makes use of a pair of frequencies, one to communicate with the inner node, referred to as Fi, and one to communicate with the outer nodes, referred to as Fo. This avoids collisions in traffic since
