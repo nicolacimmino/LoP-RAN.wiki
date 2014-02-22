@@ -43,7 +43,7 @@ The following logical channels are defined:
 
 | Channel  |         Name           | SLOT# | Outbound pipe  | Inbound pipe  |
 | --- | --- | --- | --- | --- |
-| BCH      | Broadcast Channel      | 0      | 50.00.00.00.00          | none                 |
+| BCH      | Broadcast Channel      | 0      | 50.00.00.00.01          | none                 |
 | ACH      | Access Channel         | 1      | 50.00.00.01.00          | 51.00.00.01.00          |
 | CCH      | Communication Channel  | 2 -> SLOTS_COUNT-2    | 50.00.00.02.slot  | 51.00.00.02.slot  |
 | SCH      | Service Channel  | SLOTS_COUNT-1    | 50.00.00.03.00  | 51.00.00.03.00  |
