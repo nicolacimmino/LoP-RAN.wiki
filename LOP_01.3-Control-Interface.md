@@ -23,12 +23,12 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 |ATAPn|Sets this node to act as an Access Point.|
 |ATTX|Sends a message.|
 |ATRX|Notifies the reception of a message.|
-|ATRXn|Enables and disable message reception notifications.|
+|ATRXn|Enables and disables message reception notifications.|
 |ATRX?|Retrieves pending messages in the receive buffer.|
 |ATDIn|Enables and disables diagnostic messages.|
 |ATONL?|Gets the ONL (Outer Neighbours List).|
 |ATME?|Gets the amount of system RAM free.|
-
+|ATSCANn|Enables and disables scanner mode.|
 
 ## AT Commands
 
@@ -173,3 +173,9 @@ Return the amount of system RAM available, in bytes. This is mainly used for dia
     127
     OK
 
+### ATSCANn
+
+Enables or disables scanner mode. To enable scanner mode n must be set to 1, to disable to 0. For a complete list of messages and their meaning see relevant document "Diagnostic Interface". *Note*: when the node is in scanner mode it will report all activity on a given channel but will not function anymore as a regular node. Example:
+
+    ATSCAN1
+    OK
