@@ -41,7 +41,7 @@ The slots are not in scale to allow better visibility, in truth the node is idle
 The following logical channels are defined:
 
 
-| Channel  |         Name           | SLOT# | Outbound pipe  | Inbound pipe  |
+| Channel  |         Name           | SLOT# | Outbound Extended Preamble  | Inbound Extended Preamble |
 | --- | --- | --- | --- | --- |
 | BCH      | Broadcast Channel      | 0      | 50.00.00.00.01          | none                 |
 | ACH      | Access Channel         | 1      | 50.00.00.01.00          | 51.00.00.01.00          |
