@@ -44,6 +44,15 @@ Later the IP Gateway will reply:
 
     \dhcp.ip\192.168.0.10\\
 
+### UDP
+
+The "udp" subsystem takes care to handle UDP traffic. Nodes can send UDP packets and can also listen to UDP ports and receive incoming traffic.
+
+**Sending a UDP packet**
+
+To send a UDP packet the node does not need to lease an IP address, in contrast with what happens usually on a network. The reason for this is that every node entering LoP-RAN is placed virtually behind a NAT and can generate suurceIP-less traffic that will be SNATted to the address of the AP. This simplified mode of operation of course doesn't allow to receive data but is useful for nodes that just need to send out data. To send data, regardless of an IP lease having being obtained or not the following macro needs to be used:
+
+    \udp.send\destination_ip\destination_port\\data to send
 
 
 
