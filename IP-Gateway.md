@@ -95,6 +95,25 @@ Example:
     \udp.data\192.168.0.20\5550\\test 2
     \udp.data\192.168.0.20\5550\\test 3
 
+### STUN
+
+When a node gets an IP addressed leased this will normally be a private IP. This is good if the node needs to talk to other devices in the network. If the node needs to receive traffic from the public internet it will need to first find out its public transport address (address and port ) that corresponds to its local port. This can be achieved trough the STUN protocol. The IP Gateway can be instructed trough the macro "stun.discover" to discover the public transport address for a specified local port. The macro syntax is the following:
+
+    \stun.discover\local_port\\
+
+The reply has the following syntax:
+
+    \stun.pubtrans\public_ip_address\public_port\\
+
+For instance a node listening on a private IP on port 4000 could issue:
+
+    \stun.discover\4000\\
+
+And receive as reply:
+
+    \stun.pubtrans\203.0.113.1\45530\\
+
+This indicates that an host that wants to send UDP traffic from the public internet should do so by sending to address 203.0.113.1 and port 45530.
 
 ### ICMP
 
