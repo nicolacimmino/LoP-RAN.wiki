@@ -1,2 +1,32 @@
+**Document Version:** 0.0 **Edited By:** Nicola **Date:** 02.02.2014
 
-General
+    Copyright (C)  2014 Nicola Cimmino.
+    Permission is granted to copy, distribute and/or modify this document
+    under the terms of the GNU Free Documentation License, Version 1.3
+    or any later version published by the Free Software Foundation;
+    http://www.gnu.org/copyleft/fdl.html
+
+
+##Introduction
+
+LoP-RAN offers the means for any node in the network to be IP enabled and to be able to send and receive traffic from the internet. To simplify nodes and reduce both the power consumption and the resources needed LoP-RAN doesn't provide means to tunnel raw IP traffic since this approach would still require the node to build relatively complex data structures, calculate checksums and in general perform IP related maintenance tasks. The approach in LoP-RAN is to have an IP Gateway, sitting on the AP, and hence reachable by every node. The IP Gateway is controllable by means of macros that define common network operations, such as leasing an UP address from a DHCP server, sending a packet of data encapsulated in a UDP packet etc.
+
+This approach simplifies greatly the operation of the nodes and delegates the heavy operations to the IP Gateway. As a drawback it only allows the defined network operations to be executed. A node, for instance, cannot open a RAW socket and implement a custom protocol unless an IP Gateway macro for that is defined first.
+
+## Control Macros
+
+A control macro for the IP Gateway has the general format:
+
+    \[subsystem.]macro\param\param\...\param\\[payload]
+
+**subsystem** the, optional, name of a sub system inside the IP gateway. Some macros are generic for the the IP Gateway and don't report a subsystem name. Subsystems examples are "dhcp", "icmp" etc. Subsystem here shouldn't be confused with protocol even though the name indicates basically both a protocol and a subsystem, "ICMP" for instance is to be intended as the "subsystem dealing with ICMP traffic".
+
+**macro** the actual macro name. This normally is meaningless without the subsystem prefix. A complete macro name with subsystem could be, for instance "icmp.ping_response" which indicates a macro to respond to ping requests that will be handled by the "icmp" handling subsystem.
+
+**params** any amount of parameters as required by the specific macro. Parameters cannot contain back slashes. There is no escape sequence defined for back slashes.
+
+Every macro invocation is terminated by a double backslash after which a free format payload can be present if required by the macro. Payload can freely contain backslashes. For instance the below macro invocation to send a message trough UDP would be valid:
+
+    \udp.send\192.168.0.10\4000\\This is a test message with \ in it and it's correct.
+
+
