@@ -30,3 +30,18 @@ Every macro invocation is terminated by a double backslash after which a free fo
     \udp.send\192.168.0.10\4000\\This is a test message with \ in it and it's correct.
 
 
+### DHCP
+
+The "dhcp" subsystem takes care to lease IP addresses on behalf of the node and to manage the lease afterwards. 
+
+**IP Address Lease**
+
+To lease an IP address a node will have to invoke the "dhcp.lease" macro which takes no arguments. When the lease operation will be completed the IP Gateway will reply reporting the leased IP address.
+
+    \dhcp.lease\\
+    
+    \dhcp.ip\192.168.0.10\\
+
+
+
+
