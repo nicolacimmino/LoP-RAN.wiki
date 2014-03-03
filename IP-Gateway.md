@@ -39,7 +39,9 @@ The "dhcp" subsystem takes care to lease IP addresses on behalf of the node and 
 To lease an IP address a node will have to invoke the "dhcp.lease" macro which takes no arguments. When the lease operation will be completed the IP Gateway will reply reporting the leased IP address.
 
     \dhcp.lease\\
-    
+
+Later the IP Gateway will reply:    
+
     \dhcp.ip\192.168.0.10\\
 
 
