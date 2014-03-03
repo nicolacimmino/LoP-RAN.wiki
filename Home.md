@@ -2,7 +2,7 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 ## 00 General
 
-00.1 [Node Types](wiki/Node Types)
+00.1 [Network Types](wiki/Network Types)
 
 00.2 [Addressing](wiki/Addressing)
 
