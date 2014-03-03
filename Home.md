@@ -2,7 +2,7 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 ## 00 General
 
-00.1 [Addressing](wiki/Addressing)
+00.2 [Addressing](wiki/Addressing)
 
 ## 01 Interfaces
 
@@ -13,6 +13,8 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 01.3 [Control Interface](wiki/LOP_01.3-Control-Interface)
 
 01.4 [Diagnostic Interface](wiki/LOP_01.4-Diagnostic-Interface)
+
+01.5 [IP Gateway](wiki/IP Gateway)
 
 ## 02 Deployment
 
