@@ -96,3 +96,22 @@ Example:
     \udp.data\192.168.0.20\5550\\test 3
 
 
+### ICMP
+
+The "icmp" subsystem handles the ICMP traffic. In particular the ping request and replies.
+
+**Ping Response**
+
+When a ping is issued towards the IP address of the node the "icmp" subsystem delivers an "icmp.ping_request" macro to the node. The node has to then reply with a "icmp_ping_reply" macro. Since ping is an ancillary function of the network "icmp.ping_request" is not normally exposed to the LoP-RAN radio host application and is replied automatically from the node firmware, for some special application it's possible to disable the automatic reply in which case the host application will have to take care to reply every ping request. For details on how to disable the automatic ping reply see the node configuration documentation.
+
+Format:
+
+    \icmp.ping_request\seq_number\id\\
+    \icmp.ping_response\seq_number\id\\
+
+Example:
+
+    \icmp.ping_request\1\1234\\
+    \icmp.ping_response\1\1234\\
+
+ 
