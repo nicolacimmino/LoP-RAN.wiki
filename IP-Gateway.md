@@ -13,6 +13,25 @@ LoP-RAN offers the means for any node in the network to be IP enabled and to be 
 
 This approach simplifies greatly the operation of the nodes and delegates the heavy operations to the IP Gateway. As a drawback it only allows the defined network operations to be executed. A node, for instance, cannot open a RAW socket and implement a custom protocol unless an IP Gateway macro for that is defined first.
 
+## Accessing the IP Gateway
+
+The IP Gateway is available on the AP (node address=0) of the network. To communicate with the IP Gateway a node simply  needs to send macro invocations to node zero. It's possible to create LoP-RAN networks with IP Gateways also on different nodes, in those cases messages will have to be sent to those nodes, this is an uncommon configuration though. From the control interface a node can control the IP Gateway via normal TX commands, for instance:
+
+    ATTX 0 \dhcp.lease\\
+    OK
+
+There is never a direct answer from the IP Gateway, the "OK" we receive just means the ATTX command was processed. If a macro should provide an answer it will come at a later time as an RX command, the control interface can be freely used meanwhile for any other command. The log below shows this:
+
+    ATTX 0 \dhcp.lease\\
+    OK
+    ATNT?
+    1
+    ATPW?
+    2
+    ATRX 0 \dhcp.ip\192.168.0.10\\
+
+In the example above the node's host application first requested a lease of an IP address from the IP Gateway. It then proceeded using the control interface to check network status and transmit power and, at some point, received a confirmation of a lease for IP address 192.168.0.10 trough an ATRX notification.
+ 
 ## Control Macros
 
 A control macro for the IP Gateway has the general format:
