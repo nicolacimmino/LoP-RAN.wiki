@@ -78,3 +78,21 @@ Example:
     \udp.send\192.168.0.10\4000\\sensor:3334 temp:24.3c hum:33%
 
 
+**Receiving UDP traffic**
+
+In order to receive UDP traffic the node must have first leased an IP addresss (see DHCP section). It can then invoke the "udp.listen" macro. From that moment on every packet that will be delivered to the node IP address on the given port will be forwarded to the node by means of a "udp.data" macro. The "udp.listen" has the following syntax:
+
+    \udp.listen\port\\
+
+While the "adp.data" macro has the following syntax:
+
+    \udp.data\source_ip_address\source_port\\data
+
+Example:
+
+    \udp.listen\4000\\
+    \udp.data\192.168.0.20\5550\\test 1
+    \udp.data\192.168.0.20\5550\\test 2
+    \udp.data\192.168.0.20\5550\\test 3
+
+
