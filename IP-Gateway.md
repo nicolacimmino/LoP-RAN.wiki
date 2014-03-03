@@ -54,5 +54,8 @@ To send a UDP packet the node does not need to lease an IP address, in contrast 
 
     \udp.send\destination_ip\destination_port\\data to send
 
+Example:
+
+    \udp.send\192.168.0.10\4000\\sensor:3334 temp:24.3c hum:33%
 
 
