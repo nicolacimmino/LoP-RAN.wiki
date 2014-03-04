@@ -88,14 +88,14 @@ In order to receive UDP traffic the node must have first leased an IP addresss (
 
 While the "adp.data" macro has the following syntax:
 
-    \udp.data\source_ip_address\source_port\\data
+    \udp.data\local_port\remote_ip_address\remote_port\\data
 
 Example:
 
     \udp.listen\4000\\
-    \udp.data\192.168.0.20\5550\\test 1
-    \udp.data\192.168.0.20\5550\\test 2
-    \udp.data\192.168.0.20\5550\\test 3
+    \udp.data\4000\192.168.0.20\5550\\test 1
+    \udp.data\4000\192.168.0.20\5550\\test 2
+    \udp.data\4000\192.168.0.20\5550\\test 3
 
 ### STUN
 
