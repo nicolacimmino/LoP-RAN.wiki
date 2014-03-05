@@ -135,4 +135,21 @@ Example:
     \icmp.ping_request\1\1234\\
     \icmp.ping_response\1\1234\\
 
- 
+### HTTP
+
+HTTP macros allow to perform HTTP GET requests and get the replies to the query. 
+
+**HTTP GET**
+
+Format:
+
+    \http.get\id\url\param\value\param\value....\param\value\\
+    \http.response\id\status\\content
+
+Example
+
+    \http.get\123\coolapi.example.com\source\switch12\\
+    \http.response\123\200\\OFF
+
+
+  
