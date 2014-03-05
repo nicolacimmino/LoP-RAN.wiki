@@ -41,3 +41,13 @@ Deleting a cron job:
 
     ATCRONDEL 1
     OK
+
+Getting a list of current triggers:
+
+    ATTRIG?
+    1. raw power_up D6 1
+    2. udp 4000 power_up D6 1
+    3. pin D7 \udp.send\0\myhome.example.com\4000\\alarm door open
+   
+
+ 
