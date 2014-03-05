@@ -8,3 +8,6 @@
 
 
 ##Descripton
+
+SmartNodes are LoP-RAN radios that can operate autonomously and don't require and host controller. They provide a configuration interface trough which actions can be performed at specific times or in response to either electrical events on the control pins or received radio commands. This document describes the commands available to program a SmartNode.
+
