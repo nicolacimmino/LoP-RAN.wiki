@@ -14,6 +14,8 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 01.3 [Control Interface](wiki/LOP_01.3-Control-Interface)
 
+01.3a [SmartNodes Control Interface](wiki/SmartNodes-Control-Interface)
+
 01.4 [Diagnostic Interface](wiki/LOP_01.4-Diagnostic-Interface)
 
 01.5 [macroIP](wiki/macroIP)
