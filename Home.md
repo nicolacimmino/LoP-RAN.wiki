@@ -16,7 +16,7 @@ This is the wiki for LoP-RAN documentation. Documentation is divided into themes
 
 01.4 [Diagnostic Interface](wiki/LOP_01.4-Diagnostic-Interface)
 
-01.5 [IP Gateway](wiki/IP Gateway)
+01.5 [macroIP](wiki/macroIP)
 
 ## 02 Deployment
 
