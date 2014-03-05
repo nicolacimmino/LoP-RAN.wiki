@@ -24,14 +24,20 @@ SmartNodes are LoP-RAN radios that can operate autonomously and don't require an
 |ATTRIGDEL|Deletes a trigger.|
 
 
+Asking a list of current crom jobs:
+
     ATCRON?
     1. * * /5 > \udp.send\0\myhome.example.com\4000\\sense=[A0]
     2. * /30 * > \udp.send\0\myhome.example.com\4000\\snese2=[A2]
     3. 2 00 00 > \udp.send\0\myhome.example.com\4000\\battery=[A1]
 
 
+Adding or replacing a cron job:
+
     ATCRON 1. * * /5 > \udp.send\0\myhome.example.com\4000\\sense=[A0]
     OK
+
+Deleting a cron job:
 
     ATCRONDEL 1
     OK
