@@ -11,6 +11,24 @@
 
 SmartNodes are LoP-RAN radios that can operate autonomously and don't require and host controller. They provide a configuration interface trough which actions can be performed at specific times or in response to either electrical events on the control pins or received radio commands. This document describes the commands available to program a SmartNode.
 
+## Configuration register
+
+A SmartNode has a control register where flags are available to enable and disable certain features of the smart node. Below is a list of available flags.
+
+| Flag  | Description           |
+| --- | --- |
+| AIP | Automatically acquire an IP |
+| SVC | Enable remote service interface |
+
+*AIP*
+
+If this flag is set the SmartNode will automatically acquire an IP address as soon as it finds a LoP-RAN network and it will take care to keep it should a disconnection and reconnection happen.
+
+*SVC*
+
+Enables the remote service interface. Since the remote control interface is UDP based AIP must also be set in order for the remote service interface to be usable. This flag doesn't affect the SCI service interface.
+
+
 ## Commands
 
 | Command  | Description           |
