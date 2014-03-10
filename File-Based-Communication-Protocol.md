@@ -11,7 +11,7 @@ Allow nodes in a network to exchange data by building a layer on top of file sys
 
 Basic flow:
 
-(Basic Flow)[https://raw.github.com/nicolacimmino/iotp2p/develop/documentation/diagrams/General/iotp2p_btsync.png]
+![Basic Flow](https://raw.github.com/nicolacimmino/iotp2p/develop/documentation/diagrams/General/iotp2p_btsync.png)
 
 **Folder Naming**
 
