@@ -2,9 +2,7 @@ This is just code name: FSCP, better name to be found.
 
 ## General
 
-Basic idea:
-
-Allow nodes in a network to exchange data by building a layer on top of file system. Elements that convey information are:
+The purpose is to allow peers in a network to exchange data by building a layer on top of file system. Elements that convey information are:
 
 * Folder name
 * File name
@@ -19,11 +17,11 @@ Basic flow:
 
 **Folder Naming**
 
-* Folders have a unique name that corresponds to each node uniqe ID
+* Folders have a unique name that corresponds to each peer uniqe ID
 
-* Every node starts by pooling (or subscriving to OS events) for the folder corresponding to its own ID
+* Every peer starts by pooling (or subscriving to OS events) for the folder corresponding to its own ID
 
-Data is always written to the destination peer folder and read from own folder. For instance to talk to node "4j3bf" we need to write a specially creafted file to folder "4j3bf".
+Data is always written to the destination peer folder and read from own folder. For instance to talk to peer "4j3bf" we need to write a specially creafted file to folder "4j3bf".
 
 **File naming**
 
@@ -35,7 +33,7 @@ senderid_replyrequested_connectiontype.fbcp
 
 **replyrequested** is either "reply" or "noreply" depending if a reply is requested or not
 
-**connectiontype** is either "volatile" if no frequent communication is expected or "permanent" if frequent communication is expected.
+**connectiontype** is either "volatile" if no frequent communication is expected or "permanent" if frequent communication is expected. This allows the peers to choose if a local copy of the remote peer folder should be preserved or not (doesn't apply to local or shared folders but can reduce clutter if used with BitTorrent Sync for instance).
 
 **File content**
 
