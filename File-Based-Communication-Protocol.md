@@ -27,13 +27,15 @@ Data is always written to the destination peer folder and read from own folder. 
 
 The file name conveys information about the event that is taking place. The file name consists of various tokens that are separated by an "_". The name has the following syntax:
 
-senderid_replyrequested_connectiontype.fbcp
+senderid_replyrequested_connectiontype.fbcp_direction
 
 **senderid** is the unique identifier of the sender. This allows the recipient to reply as well as prevents synchronization issues if more peers are trying to talk to the same destination.
 
 **replyrequested** is either "reply" or "noreply" depending if a reply is requested or not
 
 **connectiontype** is either "volatile" if no frequent communication is expected or "permanent" if frequent communication is expected. This allows the peers to choose if a local copy of the remote peer folder should be preserved or not (doesn't apply to local or shared folders but can reduce clutter if used with BitTorrent Sync for instance).
+
+**fbcp_direction** for now always fscp_oi (owner in) for data towards the owner. Allows flexibility in the future to create virtual communication channels to convey different information.
 
 **File content**
 
