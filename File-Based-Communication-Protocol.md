@@ -1,0 +1,45 @@
+This is just code name: FSCP, better name to be found.
+
+Basic idea:
+
+Allow nodes in a network to exchange data by building a layer on top of file system. Elements that convey information are:
+
+* Folder name
+* File name
+* File content
+* File creation/removal
+
+Basic flow:
+
+(Basic Flow)[https://raw.github.com/nicolacimmino/iotp2p/develop/documentation/diagrams/General/iotp2p_btsync.png]
+
+**Folder Naming**
+
+* Folders have a unique name that corresponds to each node uniqe ID
+
+* Every node starts by pooling (or subscriving to OS events) for the folder corresponding to its own ID
+
+Data is always written to the destination peer folder and read from own folder. For instance to talk to node "4j3bf" we need to write a specially creafted file to folder "4j3bf".
+
+**File naming**
+
+The file name conveys information about the event that is taking place. The file name consists of various tokens that are separated by an "_". The name has the following syntax:
+
+senderid_replyrequested_connectiontype.fbcp
+
+**senderid** is the unique identifier of the sender. This allows the recipient to reply as well as prevents synchronization issues if more peers are trying to talk to the same destination.
+
+**replyrequested** is either "reply" or "noreply" depending if a reply is requested or not
+
+**connectiontype** is either "volatile" if no frequent communication is expected or "permanent" if frequent communication is expected.
+
+**File content**
+
+The file content is the raw data that is to be sent to the other peer.
+
+**File events**
+
+Creation of a file acts as a paging request indicating data is available for the recipient.
+
+Deletion of a file indicates an acknowledgment that data was received.
+
