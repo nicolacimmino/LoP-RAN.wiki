@@ -1,5 +1,7 @@
 This is just code name: FSCP, better name to be found.
 
+## General
+
 Basic idea:
 
 Allow nodes in a network to exchange data by building a layer on top of file system. Elements that convey information are:
@@ -12,6 +14,8 @@ Allow nodes in a network to exchange data by building a layer on top of file sys
 Basic flow:
 
 ![Basic Flow](https://raw.github.com/nicolacimmino/iotp2p/develop/documentation/diagrams/General/iotp2p_btsync.png)
+
+##Elements conveying information
 
 **Folder Naming**
 
@@ -43,3 +47,10 @@ Creation of a file acts as a paging request indicating data is available for the
 
 Deletion of a file indicates an acknowledgment that data was received.
 
+##Deployment
+
+The protocol can be deployed over:
+
+* Local file system for IPC 
+* A locally shared folder trough, for instance, SMB
+* Globally shared folders (e.g. trough BitTorrent sync)
