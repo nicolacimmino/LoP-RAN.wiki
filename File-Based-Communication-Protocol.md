@@ -54,3 +54,7 @@ The protocol can be deployed over:
 * Local file system for IPC 
 * A locally shared folder trough, for instance, SMB
 * Globally shared folders (e.g. trough BitTorrent sync)
+
+Note: global sharing trouh BTSync is possible and scalable as BTSync allows to programmatically add monitored folders just by knowing their globally unique ID. So every AP doesn't need to map all existing folders, which wouldn't scale, but can map when needed only the folders related to the nodes involved currently in communication.
+
+There is a replacement open source project for BTSync https://github.com/jewel/clearskies so when those guys get it stable the undelying network can be replaced easily.
