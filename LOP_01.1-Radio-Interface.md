@@ -119,8 +119,6 @@ The BCHA has the following structure:
 
 **INFO**: Info field containing status information about the node.
 
-**NID**: Network identified, an 8 bytes identifier of the network.
-
 |Bits|Value|
 |----|-----|
 |7-4 | Network type|
@@ -135,6 +133,8 @@ The BCHA has the following structure:
 |0001b | LoP-RAN.a|
 
 **Node Full** if set indicates that the node has reached the maximum number of outer links and invoking a registration on  the ACH would fail.
+
+**NID**: Network identifier, an 8 bytes identifier of the network.
 
 The purpose of the BCHA message is to allow a node to discover an inner node and to perform ranging. For this reason the message is sent four times with decreasing power. The receiver will know that it can use the lowest received power in order to talk to the inner node later on, because of the reciprocity of the radio channel this is a safe assumption.
 
