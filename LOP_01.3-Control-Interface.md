@@ -29,6 +29,8 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 |ATONL?|Gets the ONL (Outer Neighbours List).|
 |ATME?|Gets the amount of system RAM free.|
 |ATSCANn|Enables and disables scanner mode.|
+|ATEERaaa?|Reads a EEPROM configuration register.|
+|ATEEWaaadd|Writes a EEPROM configuration register.|
 
 ## AT Commands
 
@@ -178,4 +180,19 @@ Return the amount of system RAM available, in bytes. This is mainly used for dia
 Enables or disables scanner mode. To enable scanner mode n must be set to 1, to disable to 0. For a complete list of messages and their meaning see relevant document "Diagnostic Interface". *Note*: when the node is in scanner mode it will report all activity on a given channel but will not function anymore as a regular node. Example:
 
     ATSCAN1
+    OK
+
+### ATEERaaa?
+
+Reads one byte of the configuration EEPROM. The address of the byte to read is given as a 3 digits HEX number "aaa". Example:
+
+    ATEER001?
+    3B
+    OK
+
+### ATEEWaaadd
+
+Writes one byte of the configuration EEPROM. The address of the byte to write is given as a 3 digits HEX number "aaa" followed by a two  digits HEX value "dd". Example:
+
+    ATEER001C0
     OK
