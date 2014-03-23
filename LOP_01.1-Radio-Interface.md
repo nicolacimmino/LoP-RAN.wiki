@@ -119,6 +119,8 @@ The BCHA has the following structure:
 
 **INFO**: Info field containing status information about the node.
 
+**NID**: Network identified, an 8 bytes identifier of the network.
+
 |Bits|Value|
 |----|-----|
 |7-4 | Network type|
