@@ -29,8 +29,8 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 |ATONL?|Gets the ONL (Outer Neighbours List).|
 |ATME?|Gets the amount of system RAM free.|
 |ATSCANn|Enables and disables scanner mode.|
-|ATEERaaa?|Reads a EEPROM configuration register.|
-|ATEEWaaadd|Writes a EEPROM configuration register.|
+|ATCFGRnnn?|Reads a EEPROM configuration register.|
+|ATCFGWnnn vvv|Writes a EEPROM configuration register.|
 
 ## AT Commands
 
