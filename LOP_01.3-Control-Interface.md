@@ -182,15 +182,15 @@ Enables or disables scanner mode. To enable scanner mode n must be set to 1, to 
     ATSCAN1
     OK
 
-### ATEER aaa cnt?
+### ATCFGR aaa cnt?
 
 Reads "cnt" bytes of the configuration EEPROM. The address of the byte to read is given as a decimal number "aaa". Example:
 
-    ATEER 512 5?
+    ATCFGR 512 5?
     36 45 12 0 0 
     OK
 
-### ATEEW aaa vvv
+### ATCFGW aaa vvv
 
 Writes one byte of the configuration EEPROM. The address of the byte to write is given as a decimal number "aaa" followed by a decimal value "vvv". Example:
 
