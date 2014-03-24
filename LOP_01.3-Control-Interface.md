@@ -29,8 +29,8 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 |ATONL?|Gets the ONL (Outer Neighbours List).|
 |ATME?|Gets the amount of system RAM free.|
 |ATSCANn|Enables and disables scanner mode.|
-|ATCFGRnnn?|Reads a EEPROM configuration register.|
-|ATCFGWnnn vvv|Writes a EEPROM configuration register.|
+|ATCFGR aaa?|Reads a EEPROM configuration register.|
+|ATCFGW aaa vvv|Writes a EEPROM configuration register.|
 
 ## AT Commands
 
@@ -182,17 +182,17 @@ Enables or disables scanner mode. To enable scanner mode n must be set to 1, to 
     ATSCAN1
     OK
 
-### ATEERaaa?
+### ATEER aaa?
 
-Reads one byte of the configuration EEPROM. The address of the byte to read is given as a 3 digits HEX number "aaa". Example:
+Reads one byte of the configuration EEPROM. The address of the byte to read is given as a decimal number "aaa". Example:
 
-    ATEER001?
-    3B
+    ATEER 512?
+    36
     OK
 
-### ATEEWaaadd
+### ATEEW aaa vvv
 
-Writes one byte of the configuration EEPROM. The address of the byte to write is given as a 3 digits HEX number "aaa" followed by a two  digits HEX value "dd". Example:
+Writes one byte of the configuration EEPROM. The address of the byte to write is given as a decimal number "aaa" followed by a decimal value "vvv". Example:
 
-    ATEER001C0
+    ATEEW 512 49
     OK
