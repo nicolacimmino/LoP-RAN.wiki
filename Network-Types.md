@@ -2,6 +2,11 @@
 
 In point to point mode only two nodes are involved and they can simply exchange data among themselves. There is no provision for access to/from the internet and no routing to other nodes. While there are other solutions to look at to handle this simple case LoP-R(A)N still has benefits to offer even in this minimal configuration. Power saving surely is one as nodes can be in sleep most of the time and just wake up in sync only for the time needed to exchange data. Another benefit is the possibility to extend, in future, the application to a more complex network without need to change technology.
 
+To establish a point to point connection the following must be satisfied:
+
+* Both nodes are set to the same NID
+* Only one of the two nodes is set as a network seed
+
 ## Star network
 
 A start network allows every node in the network to talk to each other. A cluster of nodes gathers around a central node that acts as seed of the network.
