@@ -16,10 +16,16 @@ Once a node starts, unless it is a network seed, it needs to find one node that 
 
 Once a node finds a valid BCH broadcast it will have to for a BCHS message and synchronize with the inner node time. This is achieved by knowing the slot in which the BCH is broadcast and using the OFF that is broadcast with the BCHS message.
 
-Later on when network entry is completed the node should keep adjusting its internal clock at every accessed CCH slot by using the OFF value reported 
+Later on when network entry is completed the node should keep adjusting its internal clock at every accessed CCH slot by using the OFF value reported by the outbund CCH message. This reduces the chances of inter-slot interference due to clock drift and will also prevent the node to drift so much off that it would be forced to perform a new scan.
 
-- Ranging
-- Inner node access
+###Ranging
+
+During the BCH broadcast the BCH message is repeated with decreasing power every time reporting the used transmit power. A node should note lowest power it could receive and, during network entry the node should request this power to be used to communicate, it should also use this power to communicate with the inner node. This reduces the iter-cell interference and the node power consumption. Ranging is not compulsory and nodes that expect high mobility could always request maximum power to avoid frequent renegotiation and network entry. 
+
+###Inner node access
+
+Once a node has identified an inner node it wants to connect to it will have to request access on the ACH. To avoid concurrency issues a node will generate a random token to be submitted with the request, an eventual ACK is to be considered only if it reports the same token, this prevents two nodes accepting the same response and hence, being assigned the same radio resources. Once the node has gained access to the network it will have a specific slot assigned to it and should transmit only on the allocated slot in order to communicate with the inner node.
+
 - Local clock drift correction
 - Network drop detection
 -Inbound message routing
