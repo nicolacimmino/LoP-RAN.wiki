@@ -1,6 +1,6 @@
 This document is complementary to LOP_01.1 Radio Interface and completes it by detailing how, each node, should use to interfaces described in LOP_01.1 to perform needed network operations.
 
-- Frequency reuse planning
+###Frequency reuse planning
 
 The current iteration of LoP-RAN doesn't provide for automatic frequency planning.
 
