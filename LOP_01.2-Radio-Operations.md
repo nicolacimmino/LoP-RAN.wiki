@@ -4,12 +4,17 @@ This document is complementary to LOP_01.1 Radio Interface and completes it by d
 
 The current iteration of LoP-RAN doesn't provide for automatic frequency planning.
 
-- Advertising presence
+###Advertising presence
 
 A node that has access to a common resource, in the access network scenario, or that is ready to accept connections is said to be acting as a network seed. A node acting as seed must advertise itself by broadcasting the BCH. Also nodes that are not acting as seed but have connected to a node with access to the seed must broadcast the BCH unless the maximum DAP has reached. In any case a node that broadcasts the BCH must also serve the ACH in order to accept into the network new nodes.
 
-- Scanning
-- Network time synchronization
+###Scanning
+
+Once a node starts, unless it is a network seed, it needs to find one node that is the network seed or is connected to a seed. If the node has a way to store information when powered down it should ideally start to look for another node starting from the RF channel where it last found a valid inner node. It should then linger on a single RF channel for 1.3 times the duration of a radio frame before moving to the next frequency. This should maximize the chances to catch a BCH in the shortest time possible and prevents the possibility of the node scanning to sync on the silent part of the BCH slot and hence never catch a BCH broadcast.
+
+###Network time synchronization
+
+Once a node finds a valid BCH broadcast it will have to for a BCHS message and synchronize with 
 - Ranging
 - Inner node access
 - Local clock drift correction
