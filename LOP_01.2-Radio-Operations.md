@@ -14,7 +14,10 @@ Once a node starts, unless it is a network seed, it needs to find one node that 
 
 ###Network time synchronization
 
-Once a node finds a valid BCH broadcast it will have to for a BCHS message and synchronize with 
+Once a node finds a valid BCH broadcast it will have to for a BCHS message and synchronize with the inner node time. This is achieved by knowing the slot in which the BCH is broadcast and using the OFF that is broadcast with the BCHS message.
+
+Later on when network entry is completed the node should keep adjusting its internal clock at every accessed CCH slot by using the OFF value reported 
+
 - Ranging
 - Inner node access
 - Local clock drift correction
