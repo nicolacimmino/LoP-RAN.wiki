@@ -27,3 +27,20 @@ The Alpha variant, usually referred to also as the AlphaNet is a test variant of
 |ADDRESS_MAP|00101011b (0+4+4+8)|
 |MAX_DAP|3|
 
+## R0
+
+The R0 variant, is the most basic deployment of LoP-RAN and is suitable for small home networks with a limited number of nodes, with a limit of 8 nodes per Access Point. It supports only the star access network topology and is particularly conceived for very low power consumption.
+
+|**Radio Interface**||
+|-----------|----------|
+|CHANNELS|60-60 @ISM-2.4GHz|
+|SLOT_DURATION|100mS|
+|SLOTS_PER_FRAME|10|
+|FRAME_DURATION|1000mS|
+|RTX_GUARD|2mS|
+|BIT_RATE|250kbps|
+|**Network**||
+|ADDRESS_LEN|16|
+|ADDRESS_MAP|00101011b (0+4+4+8)|
+|MAX_DAP|1|
+
