@@ -1,9 +1,13 @@
 This document is complementary to LOP_01.1 Radio Interface and completes it by detailing how, each node, should use to interfaces described in LOP_01.1 to perform needed network operations.
 
-- Node statuses
-
 - Frequency reuse planning
+
+The current iteration of LoP-RAN doesn't provide for automatic frequency planning.
+
 - Advertising presence
+
+A node that has access to a common resource, in the access network scenario, or that is ready to accept connections is said to be acting as a network seed. A node acting as seed must advertise itself by broadcasting the BCH. Also nodes that are not acting as seed but have connected to a node with access to the seed must broadcast the BCH unless the maximum DAP has reached. In any case a node that broadcasts the BCH must also serve the ACH in order to accept into the network new nodes.
+
 - Scanning
 - Network time synchronization
 - Ranging
