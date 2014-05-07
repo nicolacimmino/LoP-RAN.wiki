@@ -34,13 +34,13 @@ The R0 variant, is the most basic deployment of LoP-RAN and is suitable for smal
 |**Radio Interface**||
 |-----------|----------|
 |CHANNELS|60-60 @ISM-2.4GHz|
-|SLOT_DURATION|100mS|
+|SLOT_DURATION|25mS|
 |SLOTS_PER_FRAME|10|
-|FRAME_DURATION|1000mS|
+|FRAME_DURATION|250mS|
 |RTX_GUARD|2mS|
 |BIT_RATE|250kbps|
 |**Network**||
 |ADDRESS_LEN|16|
-|ADDRESS_MAP|00101011b (0+4+4+8)|
+|ADDRESS_MAP|00000011b (0+0+0+8)|
 |MAX_DAP|1|
 
