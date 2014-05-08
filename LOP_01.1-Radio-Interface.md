@@ -240,4 +240,9 @@ The purpose of the MSGO message is to allow a node to deliver a message to an ou
 
 The Service CHannel is the logical channel that provides auxiliary information that is not needed for the actual network function. Info messages are broadcast on this channel repeatedly at the rate of one every slot. Messages are broadcast according to the following schedule:
 
- 
+|Message|
+|-----|
+| UTC Time|
+| Date|
+| AP approximate location |
+
