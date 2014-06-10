@@ -137,7 +137,7 @@ Example:
 
 ### HTTP
 
-HTTP macros allow to perform HTTP GET requests and get the replies to the query. 
+HTTP macros allow to perform HTTP GET requests and get the replies to the query. There is no provision at the moment for other HTTP methods.
 
 **HTTP GET**
 
@@ -152,4 +152,49 @@ Example
     \http.response\123\200\\OFF
 
 
-  
+### msgp2p
+
+Macros for msgp2p allow to send and receive msgp2p meaages delegating the responsibility to take part in the actual p2p network activity to the AP. In this way the node can still be accessible trough msgp2p but doesn't have to participate in the resource consuming activities of the p2p network. For details about msgp2p see <https://github.com/nicolacimmino/msgp2p>.
+
+**Register**
+
+Before messages can be sent or received the node needs to register its presence in the msgp2p network providing the msgp2p unique identifier.
+
+Format:
+
+    \msgp2p.register\msgp2p_uid\\
+    \msgp2p.ok\\
+
+Example
+
+    \msgp2p.register\ADTPPHNFX6U6QIW72P7GYB5CAEOBNN7CM\\
+    \msgp2p.ok\\
+
+
+**Send**
+
+Once registration is successful messages can be sent to any node in the msgp2p network as long as their unique id is known.
+
+Format:
+
+    \msgp2p.send\remote_msgp2p_uid\\message body here
+    \msgp2p.ok\\
+
+Example
+
+    \msgp2p.send\ADTPPHNFX6U6QIW72P7GYB5CAEOBNN7CM\\temp=22;hum=45
+    \msgp2p.ok\\
+
+
+**Receive**
+
+Once registration is successful messages directed to the registered unique id will be delivered directly to the node.
+
+Format:
+
+    \msgp2p.msg\remote_msgp2p_uid\\message body here
+    
+Example
+
+    \msgp2p.msg\ADTPPHNFX6U6QIW72P7GYB5CAEOBNN7CM\\temp=22;hum=45
+    
