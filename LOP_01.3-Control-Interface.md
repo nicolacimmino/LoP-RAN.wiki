@@ -7,7 +7,7 @@
     http://www.gnu.org/copyleft/fdl.html
 
 
-## Descripton
+## Description
 
 An LoP-RAN node can be controlled through a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages. The following table summarizes all available AT commands, they are detailed one by one in the following chapter.
 
@@ -96,10 +96,10 @@ OK
 
 ### ATNT?
 
-Checks if the the node is connected to a network. The response is a single digit value with the following meaning:
+Checks if the node is connected to a network. The response is a single-digit value with the following meaning:
 
     0  The radio is isolated
-    1  The radio is connected to a LoP-RAN network
+    1  The radio is connected to an LoP-RAN network
 
 No messages can be received before ATNT? returns 1. Example:
 
@@ -124,7 +124,7 @@ Example:
 
 ### ATDAP?
 
-Returns the the DAP (Distance from Access Point) of the node. DAP is 0 for the AP and increases moving outbound. Example:
+Returns the DAP (Distance from Access Point) of the node. DAP is 0 for the AP and increases moving outbound. Example:
 
     ATDAP?
     1
@@ -161,36 +161,55 @@ Message can contain any ASCII char except null (ASCII 0) and CR or LF (ASCII 10 
 
 ### ATRX
 
-This ATRX is not a command sent from the node user but comes unsolicited from the node as soon as a new message is available. For the Access Point it contains also the address from which the message was received. Example:
+This ATRX is not a command sent from the node user but comes unsolicited from the node as soon as a new message is available. For the Access Point, it contains also the address from which the message was received. Example:
 
     ATRX 12 This is a test message
     
 
-For other nodes the address is not preset as the message can originate only from the Access Point. Example:
+For other nodes, the address is not preset as the message can originate only from the Access Point. Example:
 
     ATRX This is a test message
    
 
 ### ATRXn
 
-Enables or disables notification of received messages. To enable the notification n must be 1, to disable 0. Example:
+Enables or disables notification of received messages. To enable the notification n must be 1, to disable 0. 
 
-    ATRX0
-    OK
+Example:
+````
+ATRX0
+OK
+````
 
 ### ATRX?
 
-Retrieves eventual received messages. This command returns messages only if the notifications are disabled (ATRX0). Example:
+Queries the notification of received message mode. The response will be either 0 or 1. 
 
-    ATRX?
-    Test message
-    OK
+Example:
+````
+ATRX0
+OK
+````
 
-In the AP the message is also preceded by the sender address as in the following example:
+### ATRX
 
-    ATRX?
-    12 Test message
-    OK
+Retrieves eventually received messages. This command returns messages only if the notifications are disabled (ATRX0). 
+
+Example:
+````
+ATRX
+Test message
+OK
+````
+
+On the AP the message is also preceded by the sender address.
+
+Example:
+````
+ATRX
+1 Test message
+OK
+````
 
 ### ATDIn
 
