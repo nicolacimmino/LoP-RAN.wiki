@@ -7,7 +7,7 @@
     http://www.gnu.org/copyleft/fdl.html
 
 
-##Descripton
+## Descripton
 
 An LoP-RAN node can be controlled through a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages. The following table summarizes all available AT commands, they are detailed one by one in the following chapter.
 
@@ -60,14 +60,15 @@ Radio:
   SLOT-DUR:  15.0f mS
   FRAME-DUR: 150.0f mS
 Network:
-  ONL-MAX:   8
-  ONL-TTL:   1000 mS
-  LKGCH:     50
   AP:        NO
   NID:       5.5.5.5.5.5.5.5
-  NADD:      3
+  ONL-MAX:   8
+  ONL-TTL:   1000 mS
+  LKGCH:     51
+  LINK:      UP
+  NADD:      2
   DAP:       1
-  ITXPW:     -18 dBm
+  ITXPW:     -6 dBm
 OK
 ````
 
