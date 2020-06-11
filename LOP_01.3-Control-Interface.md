@@ -26,7 +26,6 @@ An LoP-RAN node can be controlled through a serial interface using a set of AT c
 |ATRX?|Retrieves pending messages in the receive buffer.|
 |ATDIn|Enables and disables diagnostic messages.|
 |ATONL?|Gets the ONL (Outer Neighbours List).|
-|ATME?|Gets the amount of system RAM free.|
 |ATSCANn|Enables and disables scanner mode.|
 |ATCFGR aaa cnt?|Reads cnt EEPROM configuration registers.|
 |ATCFGW aaa vvv|Writes a EEPROM configuration register.|
@@ -188,14 +187,6 @@ Example:
     ATONL?
     0,3,9720,12
     0,4,9745,13
-
-### ATME?
-
-Return the amount of system RAM available, in bytes. This is mainly used for diagnostic purposes during development. Example:
-
-    ATME?
-    127
-    OK
 
 ### ATSCANn
 
