@@ -98,29 +98,38 @@ OK
 
 Checks if the node is connected to a network. The response is a single-digit value with the following meaning:
 
-    0  The radio is isolated
-    1  The radio is connected to an LoP-RAN network
+| Value | Description           |
+| --- | --- | 
+|0|The radio is isolated.|
+|1|The radio is connected to an LoP-RAN network.|
 
-No messages can be received before ATNT? returns 1. Example:
 
-    ATNT?
-    1
-    OK
+No messages can be received before ATNT? returns 1.
+
+Example:
+````
+ATNT?
+1
+OK
+````
 
 ### ATIPW?
 
 Returns the signal power used on the inner link. The power is expressed as a single digit number with the following meaning:
 
-    0 -18 dBm
-    1 -12 dBm
-    2 -6 dBm
-    4 0 dBm
+| Value | Power   |
+| --- | --- | 
+|0|-18 dBm|
+|1|-12 dBm|
+|2|-6 dBm|
+|4|0 dBm|
 
 Example:
-
-    ATIPW?
-    0
-    OK
+````
+ATIPW?
+0
+OK
+````
 
 ### ATDAP?
 
