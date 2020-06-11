@@ -63,7 +63,7 @@ Network:
   ONL-MAX:   8
   ONL-TTL:   1000 mS
   LKGCH:     50
-  AP:        0
+  AP:        NO
   NID:       5.5.5.5.5.5.5.5
   NADD:      3
   DAP:       1
