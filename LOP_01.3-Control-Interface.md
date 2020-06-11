@@ -103,17 +103,16 @@ Sets the node as an AP. This is a non-volatile setting, once you have set a node
 
 ### ATTX
 
-Transmits a message. Nodes with a DAP>0 can only send inbound messages towards the AP, so the ATTX command doesn't require am address parameter for these nodes. An example is shown below:
+`ATTX [ADDRESS] [MESSAGE]`
 
-    ATTX This is a test message
-    OK
+Transmits a message. Nodes with a DAP>0 can only send inbound messages towards the AP, so the only valid address is 0. An example is shown below:
+
+````
+ATTX 0 This is a test message
+OK
+````
 
 Message can contain any ASCII char except null (ASCII 0) and CR or LF (ASCII 10 and 13), either CR or LF indicate end of the message.
-
-For the AP (DAP=0) the only possibility is to send outbound messages, since there are several outbound nodes, the address is needed for the AP with each ATTX command. Example:
-
-    ATTX 12 This is a test message
-    OK
 
 ### ATRX
 
