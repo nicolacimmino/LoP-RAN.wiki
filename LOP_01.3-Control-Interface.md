@@ -46,7 +46,7 @@ OK
 
 Returns information that identifies the device as an LoP node. The response starts always with the "LoP-RAN" string followed by the version of the radio firmware and various radio and network parameters.
 
-Example:
+Example for a node:
 ````
 ATID?
 LoP-RAN RadioFW 0.1
@@ -69,6 +69,28 @@ Network:
   NADD:      2
   DAP:       1
   ITXPW:     -6 dBm
+OK
+````
+
+Example for an AP:
+````
+atid?
+LoP-RAN RadioFW 0.1
+Radio:
+  CH LO-HI:  49-54
+  MTU:       128
+  BCH:       0x5000000001LL
+  ACH-I:     0x5100000100LL
+  ACH-O:     0x5000000100LL
+  RTX-GUARD: 2 mS
+  SLOT-DUR:  15.0f mS
+  FRAME-DUR: 150.0f mS
+Network:
+  AP:        YES
+  NID:       5.5.5.5.5.5.5.5
+  ONL-MAX:   8
+  ONL-TTL:   1000 mS
+  CH:        51
 OK
 ````
 
