@@ -9,8 +9,7 @@
 
 ##Descripton
 
-A LoP-RAN node can be controlled trough a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages. The following table summarizes all available AT commands, they are detailed one by one in the following chapter.
-
+An LoP-RAN node can be controlled through a serial interface using a set of AT commands. These commands allow to check the status of the radio as well as to send and receive messages. The following table summarizes all available AT commands, they are detailed one by one in the following chapter.
 
 | Command  | Description           |
 | --- | --- | 
@@ -36,18 +35,42 @@ A LoP-RAN node can be controlled trough a serial interface using a set of AT com
 
 ### AT
 
-The AT command has the sole purpose to test the node presence on a serial port. If the node is present and the control interface ready to serve the AT command will be answered by an OK. Example:
+The AT command has the sole purpose to test the node presence on a serial port. If the node is present, and the control interface ready to serve, the AT command will be answered by OK.
 
-    AT
-    OK
+Example:
+````
+AT
+OK
+````
 
 ### ATID?
 
-Returns information that identifies the device as an LoP node. The response starts always with a "LoP-RAN" string followed by the version of the radio firmware. Example:
+Returns information that identifies the device as an LoP node. The response starts always with the "LoP-RAN" string followed by the version of the radio firmware and various radio and network parameters.
 
-    ATID?
-    LoP-RAN RadioFW 0.1
-
+Example:
+````
+ATID?
+LoP-RAN RadioFW 0.1
+Radio:
+  CH LO-HI:  49-54
+  MTU:       128
+  BCH:       0x5000000001LL
+  ACH-I:     0x5100000100LL
+  ACH-O:     0x5000000100LL
+  RTX-GUARD: 2 mS
+  SLOT-DUR:  15.0f mS
+  FRAME-DUR: 150.0f mS
+Network:
+  ONL-MAX:   8
+  ONL-TTL:   1000 mS
+  LKGCH:     50
+  AP:        0
+  NID:       5.5.5.5.5.5.5.5
+  NADD:      3
+  DAP:       1
+  ITXPW:     2
+OK
+````
 
 ### ATNT?
 
