@@ -67,7 +67,7 @@ Network:
   NID:       5.5.5.5.5.5.5.5
   NADD:      3
   DAP:       1
-  ITXPW:     2
+  ITXPW:     -18 dBm
 OK
 ````
 
